@@ -1,0 +1,1706 @@
+﻿:root {
+  --navy: #102a2d;
+  --navy-deep: #081d20;
+  --navy-soft: #1d4145;
+  --teal: #0f6b6a;
+  --teal-dark: #0b5554;
+  --teal-pale: #e8f0ef;
+  --accent-rgb: 15,107,106;
+  --accent-line: #a8c6c4;
+  --accent-line-soft: #d2e2e0;
+  --accent-badge: #dcebe8;
+  --accent-pale-strong: #d7e7e4;
+  --accent-deep: #0b5554;
+  --accent-border: #86b2af;
+  --accent-glow: #8ec6c3;
+  --accent-shadow: rgba(15,107,106,.13);
+  --coral: #b2895a;
+  --coral-pale: #f6efe5;
+  --ink: #1e2b2c;
+  --muted: #657775;
+  --line: #dce7e5;
+  --canvas: #f3f6f5;
+  --card: #fdfefd;
+  --shadow: 0 8px 24px rgba(12,35,38,.07);
+}
+
+:root[data-theme="blue"] {
+  --navy: #111e33;
+  --navy-deep: #0a1424;
+  --navy-soft: #203854;
+  --teal: #315e91;
+  --teal-dark: #244a76;
+  --teal-pale: #e9eff7;
+  --accent-rgb: 49,94,145;
+  --accent-line: #aabed8;
+  --accent-line-soft: #d3deeb;
+  --accent-badge: #dce6f1;
+  --accent-pale-strong: #d7e2ef;
+  --accent-deep: #244b7f;
+  --accent-border: #8ca6c5;
+  --accent-glow: #9bb9d9;
+  --accent-shadow: rgba(49,94,145,.13);
+  --coral: #b38b5a;
+  --coral-pale: #f7f1e8;
+  --ink: #1b2738;
+  --muted: #69778a;
+  --line: #dee5ee;
+  --canvas: #f3f6f9;
+  --card: #fcfdff;
+  --shadow: 0 8px 24px rgba(17,30,51,.08);
+}
+
+:root[data-theme="coral"] {
+  --navy: #2b1e23;
+  --navy-deep: #1b1215;
+  --navy-soft: #4a3138;
+  --teal: #824852;
+  --teal-dark: #65353e;
+  --teal-pale: #f4e9eb;
+  --accent-rgb: 130,72,82;
+  --accent-line: #ccafb4;
+  --accent-line-soft: #e7d5d8;
+  --accent-badge: #eedddf;
+  --accent-pale-strong: #e9d5d8;
+  --accent-deep: #65353e;
+  --accent-border: #b99298;
+  --accent-glow: #d3a8ae;
+  --accent-shadow: rgba(130,72,82,.13);
+  --coral: #b08a5a;
+  --coral-pale: #f7f0e5;
+  --ink: #2a2225;
+  --muted: #756a6e;
+  --line: #e7dee0;
+  --canvas: #f7f4f4;
+  --card: #fffcfc;
+  --shadow: 0 8px 24px rgba(43,30,35,.08);
+}
+
+* { box-sizing: border-box; }
+html, body, #app { min-height: 100%; margin: 0; }
+html, body { overflow: hidden; }
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+body, .sidebar, .topbar, .global-search, .panel, .primary-btn, .outline-btn {
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.app-shell { display: flex; width: 100%; height: 100vh; min-height: 0; overflow: hidden; }
+.sidebar {
+  width: 244px;
+  flex: 0 0 244px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--navy);
+  color: #d7e1eb;
+  transition: width .2s ease, flex-basis .2s ease;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 22px 21px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 9px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+.brand-name { color: #fff; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.brand-sub { color: #91a8bd; font-size: 11px; margin-top: 1px; }
+.nav-caption {
+  padding: 18px 20px 8px;
+  color: #8197aa;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+}
+.nav-list { flex: 1; overflow-y: auto; padding: 0 10px 14px; }
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 2px 0;
+  color: #bccddd;
+  background: transparent;
+  text-align: left;
+  transition: background .15s ease, color .15s ease;
+}
+.nav-item:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-item.active { color: #fff; background: var(--teal); box-shadow: inset 3px 0 0 var(--accent-glow); }
+.nav-icon { width: 20px; flex: 0 0 20px; text-align: center; font-size: 15px; }
+.nav-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-badge { color: #8ccbc6; font-size: 10px; }
+.sidebar-footer { padding: 13px 16px 17px; border-top: 1px solid rgba(255,255,255,.09); }
+.system-status { display: flex; align-items: center; gap: 8px; color: #a9c0d2; font-size: 11px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #59c896; box-shadow: 0 0 0 3px rgba(89,200,150,.15); }
+.footer-version { color: #71899e; font-size: 11px; margin-top: 7px; }
+
+.workspace { min-width: 0; min-height: 0; height: 100vh; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.topbar {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 29px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.menu-toggle { display: none; }
+.crumb { min-width: 190px; }
+.crumb-overline { color: var(--muted); font-size: 11px; }
+.crumb-title { color: var(--navy); font-size: 16px; font-weight: 700; }
+.global-search {
+  position: relative;
+  height: 38px;
+  flex: 1;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--canvas);
+}
+.global-search:focus-within { border-color: var(--accent-border); background: #fff; box-shadow: 0 0 0 3px var(--accent-shadow); border-radius: 7px 7px 0 0; }
+.search-icon { color: var(--teal); font-size: 17px; }
+.global-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); }
+.global-search input::placeholder { color: #9aa7b2; }
+.search-hint { flex: 0 0 auto; color: #9aa7b2; font-size: 11px; }
+.global-suggest {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: -1px;
+  right: -1px;
+  z-index: 60;
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid #cfe0e2;
+  border-radius: 0 0 8px 8px;
+  background: #fff;
+  box-shadow: 0 16px 32px rgba(18,38,63,.16);
+}
+.suggest-caption { padding: 6px 9px; color: var(--muted); font-size: 11px; }
+.suggest-row { width: 100%; display: flex; align-items: center; gap: 9px; padding: 8px 9px; border: 0; border-radius: 5px; background: transparent; text-align: left; }
+.suggest-row:hover, .suggest-row:focus-visible { background: var(--teal-pale); }
+.suggest-name { flex: 0 0 auto; color: var(--navy); font-weight: 700; }
+.suggest-note { min-width: 0; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-actions { display: flex; align-items: center; gap: 9px; margin-left: auto; }
+.theme-picker { display: inline-flex; align-items: center; gap: 7px; padding-right: 3px; }
+.theme-swatch {
+  width: 17px;
+  height: 17px;
+  min-height: 17px;
+  flex: 0 0 17px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(18,38,63,.18), 0 0 0 1px rgba(255,255,255,.9);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.theme-swatch:hover { transform: scale(1.08); }
+.theme-swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--swatch), inset 0 0 0 1px rgba(18,38,63,.12); }
+.icon-btn, .quiet-btn, .primary-btn, .outline-btn, .danger-btn {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 11px;
+  background: transparent;
+  color: var(--ink);
+}
+.icon-btn { width: 34px; padding: 0; border-color: var(--line); color: var(--muted); }
+.icon-btn:hover, .quiet-btn:hover { background: var(--canvas); color: var(--teal); }
+.quiet-btn { color: var(--muted); }
+.primary-btn { background: var(--teal); color: #fff; border-color: var(--teal); font-weight: 600; }
+.primary-btn:hover { background: var(--teal-dark); }
+.outline-btn { background: #fff; color: var(--teal); border-color: var(--accent-line); }
+.outline-btn:hover { background: var(--teal-pale); }
+.danger-btn { color: #c2593e; border-color: #efc3b6; }
+.danger-btn:hover { background: var(--coral-pale); }
+.user-chip { display: flex; align-items: center; gap: 8px; margin-left: 4px; padding-left: 13px; border-left: 1px solid var(--line); }
+.avatar { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--coral-pale); color: var(--coral); font-weight: 700; }
+.user-name { color: var(--navy); font-size: 12px; font-weight: 600; }
+.user-role { color: var(--muted); font-size: 10px; }
+
+.content { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 27px 30px 35px; overflow: auto; zoom: var(--font-scale, 1); }
+.content[data-module]:not([data-module="ai_diagnosis"]) { overflow: hidden; }
+#content > .data-layout, #content > .image-layout, #content > .tool-layout, #content > .calc-workspace, #content > .calc-layout, #content > .labs-layout { min-width: 0; min-height: 0; flex: 1 1 auto; overflow: hidden; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 22px; }
+.page-kicker { color: var(--teal); font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+.page-title { margin: 3px 0 3px; color: var(--navy); font-size: 24px; line-height: 1.25; }
+.page-subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+.page-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.page-actions .primary-btn, .page-actions .outline-btn { white-space: nowrap; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 18px; }
+.stat-card { min-height: 99px; padding: 16px 17px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.stat-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; }
+.stat-number { margin-top: 7px; color: var(--navy); font-size: 26px; font-weight: 700; letter-spacing: .2px; }
+.stat-note { color: var(--teal); font-size: 11px; }
+.stat-icon { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 6px; background: var(--teal-pale); color: var(--teal); font-size: 16px; }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px 13px; border-bottom: 1px solid var(--line); }
+.panel-title { color: var(--navy); font-size: 14px; font-weight: 700; }
+.panel-caption { color: var(--muted); font-size: 11px; }
+.panel-body { padding: 17px 18px; }
+.ai-layout { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: 17px; }
+.ai-input-panel { min-height: 365px; }
+.ai-result-panel {
+  min-height: 0;
+  height: clamp(420px, calc(100vh - 300px), 680px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.ai-result-panel > .panel-head { flex: 0 0 auto; }
+.ai-result-head-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.ai-result-clear { min-height: 28px; padding: 4px 10px; white-space: nowrap; }
+.ai-result-panel > .panel-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.field-label { display: flex; justify-content: space-between; align-items: center; color: var(--navy); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.field-hint { color: var(--muted); font-size: 11px; font-weight: 400; }
+textarea, .field-input, .field-select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  outline: 0;
+  background: #fbfcfd;
+  color: var(--ink);
+}
+textarea { min-height: 152px; resize: vertical; padding: 12px; line-height: 1.7; }
+.field-input, .field-select { height: 37px; padding: 0 10px; }
+textarea:focus, .field-input:focus, .field-select:focus { border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--accent-shadow); background: #fff; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 11px 0 16px; }
+.chip { border: 1px solid var(--accent-line-soft); border-radius: 20px; padding: 4px 9px; color: var(--teal); background: #f5fbfb; font-size: 11px; }
+.chip:hover { background: var(--teal-pale); }
+.form-actions { display: flex; align-items: center; gap: 8px; }
+.tiny-note { color: var(--muted); font-size: 11px; margin-left: auto; }
+.empty-result { height: 278px; display: grid; place-items: center; text-align: center; color: var(--muted); }
+.empty-mark { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 11px; border-radius: 50%; background: var(--teal-pale); color: var(--teal); font-size: 23px; }
+.result-summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-left: 3px solid var(--coral); background: #fff8f4; }
+.risk-label { color: var(--coral); font-weight: 700; }
+.result-list { display: grid; gap: 9px; margin-top: 13px; }
+.result-item { display: flex; gap: 11px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fcfdfd; }
+.result-rank { color: var(--teal); font-weight: 700; }
+.result-name { color: var(--navy); font-weight: 700; }
+.result-detail { color: var(--muted); font-size: 11px; margin-top: 2px; }
+/* AI 辅助诊疗：匹配结果结构化展示 */
+.ai-lead { padding: 12px 14px; border: 1px solid var(--accent-line-soft); border-radius: 6px; background: linear-gradient(180deg, #f7fcfc, #ffffff); }
+.ai-lead-name { color: var(--navy); font-size: 17px; font-weight: 700; line-height: 1.4; }
+.ai-lead-hits { margin-top: 7px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
+.ai-hit { padding: 2px 7px; border-radius: 11px; background: var(--teal-pale); color: var(--teal-dark); font-size: 11px; }
+.ai-section-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.ai-others { display: grid; gap: 7px; }
+.ai-other { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fcfdfd; text-align: left; }
+.ai-other:hover { border-color: var(--teal); background: var(--teal-pale); }
+.ai-other-name { color: var(--navy); font-weight: 700; font-size: 13px; }
+.ai-other-hits { color: var(--muted); font-size: 11px; }
+
+/* AI 智能写病历 */
+.record-ai-controlbar { display: flex; align-items: center; flex-wrap: wrap; gap: 11px 16px; margin-bottom: 15px; }
+.record-ai-control-group { display: flex; align-items: center; gap: 9px; }
+.record-ai-control-group > span { color: var(--muted); font-size: 11px; font-weight: 700; }
+.record-ai-segment { display: inline-flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.record-ai-segment button { min-height: 30px; padding: 5px 12px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-size: 12px; }
+.record-ai-segment button.active { color: #fff; background: var(--teal); box-shadow: 0 2px 7px var(--accent-shadow); font-weight: 700; }
+.record-ai-api-state { min-height: 34px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: var(--card); font-size: 11.5px; font-weight: 700; }
+.record-ai-api-setting strong { color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.record-ai-api-state i, .record-ai-readiness i { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: #c48a2f; box-shadow: 0 0 0 3px rgba(196,138,47,.12); }
+.record-ai-api-state.ok { border-color: var(--accent-line-soft); color: var(--teal-dark); background: var(--teal-pale); }
+.record-ai-api-state.ok i, .record-ai-readiness .ok i { background: var(--teal); box-shadow: 0 0 0 3px var(--accent-shadow); }
+.record-ai-api-state.warn { border-color: #ead3a9; color: #8a5b08; background: #fff8e8; }
+.record-ai-mode-note { min-width: 250px; flex: 1 1 320px; display: flex; align-items: center; gap: 9px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); background: var(--card); font-size: 11px; }
+.record-ai-mode-note strong { flex: 0 0 auto; color: var(--navy); }
+.record-ai-mode-note.offline { border-color: var(--accent-line-soft); background: var(--teal-pale); }
+.record-ai-mode-note.online { border-color: #ead3a9; background: #fff8e8; }
+.record-ai-mode-note.online strong { color: #8a5b08; }
+.record-ai-layout { display: grid; grid-template-columns: minmax(430px, .96fr) minmax(0, 1.04fr); gap: 16px; align-items: start; }
+.record-ai-left { min-width: 0; display: grid; gap: 16px; }
+.record-ai-input-panel { min-width: 0; height: clamp(620px, calc(100vh - 245px), 850px); display: flex; flex-direction: column; overflow: hidden; }
+.record-ai-input-panel > .panel-head { flex: 0 0 auto; }
+.record-ai-input-panel > .panel-body { min-height: 0; flex: 1 1 auto; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.record-ai-input-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); }
+.record-ai-input-tabs button { flex: 1 1 112px; min-height: 34px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); }
+.record-ai-input-tabs button.active { color: var(--teal); background: var(--card); box-shadow: 0 1px 5px rgba(18,38,63,.08); font-weight: 700; }
+.record-ai-patient-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.record-ai-patient-grid .full { grid-column: 1 / -1; }
+.record-ai-field, .record-ai-field-block { min-width: 0; display: grid; gap: 6px; }
+.record-ai-field > span, .record-ai-field-block > span { color: var(--navy); font-size: 11px; font-weight: 700; }
+.record-ai-field > span em { margin-left: 5px; padding: 1px 4px; border-radius: 3px; color: var(--teal-dark); background: var(--teal-pale); font-size: 9px; font-style: normal; }
+.record-ai-field-block { margin-top: 12px; }
+.record-ai-field-block textarea { min-height: 176px; }
+#record-ai-transcript { min-height: 152px; }
+.record-ai-short-textarea { min-height: 84px !important; }
+.record-ai-entry-switch { display: inline-flex; gap: 3px; margin: 3px 0 10px; padding: 3px; border: 1px solid var(--line); border-radius: 7px; background: var(--canvas); }
+.record-ai-entry-switch button { min-height: 30px; padding: 5px 11px; border: 0; border-radius: 5px; color: var(--muted); background: transparent; font-size: 11.5px; }
+.record-ai-entry-switch button.active { color: var(--teal); background: var(--card); box-shadow: 0 1px 4px rgba(18,38,63,.08); font-weight: 700; }
+.record-ai-structured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.record-ai-structured-field { margin-top: 0; }
+.record-ai-structured-field textarea { min-height: 86px; }
+.record-ai-structured-field:nth-child(1), .record-ai-structured-field:nth-child(2), .record-ai-structured-field:nth-child(5) { grid-column: 1 / -1; }
+.record-ai-inline-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 9px; color: var(--muted); font-size: 11px; }
+.record-ai-voice-box { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); }
+.record-ai-voice-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.record-ai-runtime-pill { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; color: var(--teal-dark); background: var(--teal-pale); font-size: 11px; font-weight: 700; }
+.record-ai-runtime-pill.online { color: #a53f2b; background: #fff0eb; }
+.record-ai-voice-actions { display: flex; gap: 8px; margin-top: 12px; }
+.record-ai-voice-actions button:disabled { opacity: .45; cursor: default; }
+.record-ai-import-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.record-ai-file-btn { width: 100%; cursor: pointer; }
+.record-ai-file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.record-ai-file-name { min-height: 30px; margin-top: 5px; color: var(--muted); font-size: 10.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.record-ai-source-block { margin-bottom: 13px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); }
+.record-ai-source-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.record-ai-image-empty { margin-top: 10px; padding: 11px; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); background: var(--card); font-size: 11px; text-align: center; }
+.record-ai-image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+.record-ai-image-card { min-width: 0; padding: 7px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); }
+.record-ai-image-card > img { width: 100%; aspect-ratio: 1.55; display: block; object-fit: cover; border-radius: 5px; background: #edf2f4; }
+.record-ai-image-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 7px; margin-top: 7px; }
+.record-ai-image-meta strong { min-width: 0; overflow: hidden; color: var(--navy); font-size: 10.5px; text-overflow: ellipsis; white-space: nowrap; }
+.record-ai-image-meta span { flex: 0 0 auto; padding: 2px 6px; border-radius: 999px; color: var(--muted); background: var(--canvas); font-size: 9.5px; }
+.record-ai-image-meta span.is-ok { color: var(--teal-dark); background: var(--teal-pale); }
+.record-ai-image-meta span.is-error { color: #a34b36; background: #fff0eb; }
+.record-ai-image-result { max-height: 92px; margin-top: 7px; padding: 7px; overflow: auto; border-radius: 5px; color: var(--ink); background: #f7fafb; font-size: 10.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.record-ai-image-error { margin-top: 6px; color: #a34b36; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.record-ai-image-remove { min-height: 27px; margin-top: 7px; padding: 3px 8px; font-size: 10px; }
+.record-ai-settings { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.record-ai-settings-dialog { display: grid; gap: 10px; }
+.record-ai-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+.record-ai-settings > summary { padding: 11px 12px; color: var(--navy); font-size: 12px; font-weight: 700; cursor: pointer; }
+.record-ai-settings > summary span { margin-left: 6px; color: var(--teal); font-size: 11px; font-weight: 600; }
+.record-ai-settings-body { padding: 0 12px 12px; border-top: 1px solid var(--line); }
+.record-ai-settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.record-ai-settings-mode { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0 3px; color: var(--navy); font-size: 11px; font-weight: 700; }
+.record-ai-privacy { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; padding: 9px 10px; border-radius: 6px; font-size: 11px; line-height: 1.65; }
+.record-ai-privacy.offline { color: var(--teal-dark); background: var(--teal-pale); }
+.record-ai-privacy.online { color: #8a5b08; background: #fff8e8; }
+.record-ai-bridge { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.record-ai-bridge > div { min-width: 0; display: grid; gap: 2px; }
+.record-ai-bridge strong { color: var(--navy); font-size: 11.5px; }
+.record-ai-bridge span { color: var(--muted); font-size: 10.5px; line-height: 1.55; }
+.record-ai-bridge-actions { flex: 0 0 auto; display: flex !important; flex-wrap: wrap; justify-content: flex-end; gap: 6px !important; }
+.record-ai-generate-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.record-ai-generate-row span { color: var(--muted); font-size: 10.5px; }
+.record-ai-readiness { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 12px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--canvas); }
+.record-ai-readiness > span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10.5px; }
+.record-ai-readiness > span.ok { color: var(--teal-dark); }
+.record-ai-readiness > span.warn { color: #8a5b08; }
+.record-ai-readiness > button { margin-left: auto; min-height: 27px; padding: 3px 8px; font-size: 10px; }
+.record-ai-extract-panel { min-width: 0; }
+.record-ai-empty { min-height: 118px; display: grid; place-items: center; padding: 12px; color: var(--muted); background: var(--canvas); border: 1px dashed var(--line); border-radius: 7px; font-size: 12px; line-height: 1.75; text-align: center; }
+.record-ai-error { padding: 12px; border: 1px solid #efc3b6; border-radius: 7px; color: #a34b36; background: #fff5f1; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+.record-ai-score { height: 7px; overflow: hidden; border-radius: 999px; background: var(--canvas); }
+.record-ai-score > div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--teal), var(--coral)); }
+.record-ai-fact-list { display: grid; gap: 8px; margin-top: 12px; }
+.record-ai-fact { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 9px; padding: 8px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.record-ai-fact strong { color: var(--teal-dark); font-size: 11px; }
+.record-ai-fact span { min-width: 0; color: var(--ink); font-size: 11.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.record-ai-missing, .record-ai-ok { margin-top: 12px; padding: 10px 11px; border-radius: 6px; font-size: 11.5px; line-height: 1.7; }
+.record-ai-missing { color: #8a5b08; background: #fff8e8; border: 1px solid #ead3a9; }
+.record-ai-missing ul { margin: 5px 0 0 18px; padding: 0; }
+.record-ai-ok { color: var(--teal-dark); background: var(--teal-pale); border: 1px solid var(--accent-line-soft); }
+.record-ai-quality-panel { min-width: 0; }
+.record-ai-quality-summary { margin-top: 10px; color: var(--ink); font-size: 11.5px; line-height: 1.65; }
+.record-ai-quality-list { display: grid; gap: 8px; margin-top: 11px; }
+.record-ai-quality-issue { padding: 9px 10px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; color: var(--ink); background: var(--card); font-size: 11.5px; line-height: 1.65; }
+.record-ai-quality-issue.high { border-left-color: #c64f3d; background: #fff8f6; }
+.record-ai-quality-issue.medium { border-left-color: #d39a34; background: #fffbf2; }
+.record-ai-quality-issue.low { border-left-color: var(--teal); }
+.record-ai-quality-issue-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.record-ai-quality-issue-head strong { color: var(--navy); }
+.record-ai-quality-issue-head span { padding: 2px 6px; border-radius: 999px; color: var(--muted); background: var(--canvas); font-size: 10px; }
+.record-ai-quality-original { margin: 5px 0; padding: 5px 7px; color: var(--muted); background: var(--canvas); border-radius: 4px; font-size: 10.5px; }
+.record-ai-quality-suggestion { margin-top: 5px; color: var(--teal-dark); }
+.record-ai-corrected { margin-top: 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); }
+.record-ai-corrected > summary { padding: 9px 10px; color: var(--navy); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.record-ai-corrected pre { max-height: 320px; margin: 0; padding: 10px; overflow: auto; border-top: 1px solid var(--line); color: var(--ink); background: #fff; font: 11px/1.7 "Microsoft YaHei", "PingFang SC", sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+.record-ai-output-panel { min-width: 0; height: clamp(620px, calc(100vh - 245px), 850px); display: flex; flex-direction: column; overflow: hidden; }
+.record-ai-output-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.record-ai-output-actions button { min-height: 29px; padding: 4px 9px; font-size: 11px; }
+.record-ai-output-actions .pending { border-color: #ead3a9; color: #8a5b08; background: #fff8e8; }
+.record-ai-output-actions .reviewed { border-color: var(--accent-line-soft); color: var(--teal-dark); background: var(--teal-pale); }
+.record-ai-output-body { min-height: 0; flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; background: #fff; }
+.record-ai-draft, .record-ai-draft-editor { min-height: 100%; margin: 0; padding: 22px 24px 32px; color: #263238; background: #fff; font: 13px/1.95 "Microsoft YaHei", "PingFang SC", sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+.record-ai-draft-editor { display: block; width: 100%; height: auto; resize: none; border: 0; outline: 0; overflow: hidden; }
+.record-ai-draft-editor:focus { box-shadow: inset 0 0 0 2px var(--accent-line-soft); }
+.record-ai-output-empty { height: 100%; min-height: 320px; display: grid; place-items: center; align-content: center; gap: 5px; padding: 24px; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.7; }
+.detail-pill.danger { color: #a34b36; background: #fff0eb; }
+
+.quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-top: 17px; }
+.quick-card { min-height: 126px; padding: 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.quick-top { display: flex; align-items: center; gap: 9px; }
+.quick-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; color: var(--teal); background: var(--teal-pale); }
+.quick-name { color: var(--navy); font-weight: 700; }
+.quick-card p { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+.tabs { display: flex; gap: 3px; padding: 5px; background: #eff4f6; border-radius: 7px; }
+.tab { border: 0; border-radius: 5px; padding: 7px 13px; color: var(--muted); background: transparent; font-size: 12px; }
+.tab.active { color: var(--navy); background: #fff; box-shadow: 0 1px 4px rgba(18,38,63,.08); font-weight: 700; }
+.calc-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; }
+.calc-menu { min-height: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.calc-menu-item { width: 100%; border: 0; border-radius: 5px; padding: 10px; color: var(--muted); background: transparent; text-align: left; }
+.calc-menu-item:hover { background: #f3f7f8; }
+.calc-menu-item.active { color: var(--teal); background: var(--teal-pale); font-weight: 700; }
+.calc-menu-item small { display: block; color: #92a0ab; font-size: 10px; font-weight: 400; }
+.calc-main { min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.calc-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 17px; }
+.calc-workspace > .calc-result { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.calc-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.calc-field label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 5px; }
+.calc-field.full { grid-column: 1 / -1; }
+.calc-result { min-height: 170px; padding: 15px; border: 1px solid #b8ddda; border-radius: 7px; background: #f4fbfa; }
+.calc-result-label { color: var(--teal); font-size: 11px; font-weight: 700; }
+.calc-result-value { margin: 9px 0; color: var(--navy); font-size: 21px; font-weight: 700; white-space: pre-line; }
+.calc-result-note { color: var(--muted); font-size: 11px; white-space: pre-line; }
+.calc-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.calc-card { padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #fcfdfd; }
+.calc-card:hover { border-color: var(--accent-line); }
+.calc-card-name { color: var(--navy); font-weight: 700; }
+.calc-card-cat { color: var(--muted); font-size: 10px; margin-top: 3px; }
+
+.data-layout { display: grid; grid-template-columns: 312px minmax(0, 1fr); min-height: 560px; grid-template-rows: minmax(0, 1fr); }
+.orders-layout { min-height: 720px; }
+.labs-layout { display: grid; grid-template-columns: 180px 260px minmax(0, 1fr); min-height: 620px; grid-template-rows: minmax(0, 1fr); }
+.labs-categories, .labs-items { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.labs-categories .panel-head, .labs-items .panel-head { flex: 0 0 auto; padding: 13px 14px; border-bottom: 1px solid var(--line); }
+.category-scroll { min-height: 0; flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 7px; }
+.category-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 10px; border: 0; border-left: 3px solid transparent; border-radius: 4px; color: var(--ink); background: transparent; text-align: left; font-size: 12px; }
+.category-item:hover { background: #f3f7f8; }
+.category-item.active { border-left-color: var(--teal); color: var(--teal-dark); background: var(--teal-pale); font-weight: 700; }
+.category-item small { flex: 0 0 auto; color: var(--muted); font-size: 10px; }
+.labs-items .list-toolbar { flex: 0 0 auto; }
+.labs-items .list-scroll { padding-top: 5px; }
+.labs-detail { border-right: 0; }
+.data-list { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.list-toolbar { padding: 13px; border-bottom: 1px solid var(--line); }
+.list-search { position: relative; }
+.list-search input { padding-left: 31px; }
+.list-search span { position: absolute; left: 10px; top: 7px; color: var(--teal); }
+.filter-row { display: flex; gap: 6px; overflow-x: auto; padding-top: 9px; }
+.order-filter-stack { display: grid; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.order-filter-field { display: grid; gap: 6px; }
+.order-filter-label { display: flex; align-items: center; gap: 6px; color: var(--navy); font-size: 12px; font-weight: 700; }
+.order-filter-icon { color: #2869b8; font-size: 13px; line-height: 1; }
+.order-filter-field .field-select { background: #fff; }
+.filter-btn { border: 1px solid var(--line); border-radius: 16px; padding: 4px 9px; color: var(--muted); background: #fff; white-space: nowrap; font-size: 11px; }
+.filter-btn.active { border-color: var(--accent-line); color: var(--teal); background: var(--teal-pale); }
+.list-scroll { min-height: 0; flex: 1 1 auto; max-height: none; overflow-y: auto; overflow-x: hidden; overflow-anchor: none; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 7px; }
+.orders-list-scroll { max-height: none; }
+.list-row { width: 100%; display: block; padding: 10px 11px; border: 0; border-left: 3px solid transparent; border-radius: 5px; color: var(--ink); background: transparent; text-align: left; }
+.list-row:hover { background: #f3f7f8; }
+.list-row.active { border-left-color: var(--teal); background: var(--teal-pale); }
+.row-title { display: flex; align-items: center; gap: 7px; color: var(--navy); font-weight: 700; }
+.row-meta { margin-top: 3px; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-tag { border-radius: 3px; padding: 2px 4px; color: var(--teal); background: var(--accent-badge); font-size: 10px; font-weight: 600; }
+.detail-pane { min-width: 0; min-height: 0; padding: 22px 24px; overflow-y: scroll; overflow-x: hidden; overflow-anchor: none; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.detail-title { margin: 0; color: var(--navy); font-size: 22px; }
+.detail-meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 18px; }
+.detail-pill { padding: 4px 8px; border-radius: 4px; color: var(--teal); background: var(--teal-pale); font-size: 11px; }
+.detail-section { margin-top: 18px; }
+.detail-section h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--navy); font-size: 13px; }
+.detail-section h3::before { content: ""; width: 3px; height: 14px; border-radius: 2px; background: var(--coral); }
+.detail-text { color: #465464; font-size: 13px; line-height: 1.8; white-space: pre-line; }
+.detail-text h1, .detail-text h2 { color: var(--navy); line-height: 1.35; }
+.detail-text h1 { font-size: 18px; }
+.detail-text h2 { margin-top: 18px; font-size: 14px; }
+.detail-text strong { color: var(--teal-dark); }
+.detail-list { display: grid; gap: 8px; }
+.detail-item { padding: 9px 11px; color: #465464; background: #f6f8fa; border: 1px solid #e1e8ed; border-radius: 4px; white-space: pre-line; overflow-wrap: anywhere; }
+.detail-item > .detail-list, .detail-item > .detail-fields { margin-top: 7px; }
+.detail-fields { display: grid; gap: 8px; }
+.detail-field { display: grid; grid-template-columns: minmax(90px, 22%) minmax(0, 1fr); gap: 10px; padding: 8px 10px; background: #f6f8fa; border: 1px solid #e1e8ed; border-radius: 4px; }
+.detail-field-label { color: var(--navy); font-size: 12px; font-weight: 700; }
+.detail-img { display: block; max-width: 100%; height: auto; margin: 8px 0; border: 1px solid #e1e8ed; border-radius: 5px; background: #fff; }
+.detail-json, .detail-json-inline { margin: 0; color: #465464; background: #f6f8fa; border: 1px solid #e4e9ee; border-radius: 4px; padding: 10px 12px; font: 12px/1.65 Consolas, "SFMono-Regular", monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 520px; overflow: auto; }
+.detail-json-inline { display: inline-block; max-width: 100%; max-height: 280px; vertical-align: top; }
+.detail-actions { display: flex; gap: 8px; margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--line); }
+.detail-placeholder { min-height: 420px; display: grid; place-items: center; color: var(--muted); text-align: center; }
+.empty-list { padding: 40px 15px; color: var(--muted); text-align: center; }
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.pagination .quiet-btn:disabled { opacity: .45; cursor: default; }
+
+.image-layout { display: grid; grid-template-columns: 300px minmax(0,1fr); grid-template-rows: minmax(0,1fr); min-height: 650px; }
+.image-grid { min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-content: start; gap: 8px; padding: 13px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.image-card { padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; text-align: left; }
+.image-card:hover, .image-card.active { border-color: var(--teal); box-shadow: 0 0 0 2px var(--accent-shadow); }
+.image-thumb { width: 100%; aspect-ratio: 1.45; display: block; object-fit: contain; background: #edf2f4; }
+.image-label { display: block; padding: 7px 8px; color: var(--navy); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.image-preview { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 18px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.image-stage { min-height: 0; flex: 1; display: grid; place-items: center; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); background: #f0f4f6; }
+.image-stage img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.image-error::after { content: "图谱加载失败"; display: grid; place-items: center; min-height: 80px; color: var(--muted); font-size: 12px; }
+.image-caption { padding: 11px 0 0; color: var(--muted); font-size: 12px; }
+
+.tool-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 15px; }
+.tool-layout { display: grid; grid-template-columns: 340px minmax(0,1fr); grid-template-rows: minmax(0,1fr); min-height: 580px; }
+.tool-list { min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.tool-items { min-height: 0; flex: 1 1 auto; max-height: none; overflow-y: auto; overflow-x: hidden; overflow-anchor: none; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 7px; }
+.tool-detail { min-height: 0; padding: 22px 25px; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.skin-preview { width: min(100%, 430px); max-height: 280px; display: block; margin: 0 0 18px; object-fit: contain; border: 1px solid var(--line); background: #f4f6f7; }
+.tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.tool-card { padding: 14px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.tool-card:hover { border-color: var(--accent-line); }
+.tool-card h3 { margin: 0; color: var(--navy); font-size: 13px; }
+.tool-card p { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.schedule-grid { display: grid; grid-template-columns: 1.4fr .9fr; gap: 16px; }
+.calendar { width: 100%; border-collapse: collapse; }
+.calendar th { color: var(--muted); font-size: 11px; font-weight: 500; padding: 9px; }
+.calendar td { height: 68px; border: 1px solid var(--line); vertical-align: top; padding: 7px; }
+.calendar td.today { background: var(--teal-pale); }
+.day-number { color: var(--navy); font-size: 12px; font-weight: 700; }
+.shift { margin-top: 5px; padding: 3px 5px; border-radius: 3px; color: var(--accent-deep); background: var(--accent-pale-strong); font-size: 10px; }
+.contact-list { display: grid; gap: 9px; }
+.contact { display: flex; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; }
+.contact-name { color: var(--navy); font-weight: 700; }
+.contact-info { color: var(--muted); font-size: 11px; }
+.contact-action { color: var(--teal); font-size: 12px; }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(13,28,45,.48); }
+.modal { width: min(720px, 100%); max-height: min(750px, 90vh); overflow: auto; border-radius: 8px; background: #fff; box-shadow: 0 18px 45px rgba(0,0,0,.2); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.modal-title { color: var(--navy); font-weight: 700; }
+.modal-body { padding: 18px; }
+.about-block { display: flex; align-items: center; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+.about-mark { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; color: #fff; background: var(--teal); font-size: 22px; font-weight: 800; }
+.modal-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.modal-field label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; }
+.modal-field .field-input { width: 100%; }
+.modal-output { margin-top: 16px; }
+.search-results { max-height: 58vh; overflow: auto; }
+.search-result-row { width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; }
+.search-result-row:hover { background: var(--teal-pale); }
+.search-result-type { min-width: 62px; padding: 3px 6px; border-radius: 3px; color: var(--teal); background: var(--teal-pale); font-size: 10px; text-align: center; }
+.search-result-name { color: var(--navy); font-weight: 700; }
+.search-result-note { color: var(--muted); font-size: 11px; }
+.toast { position: fixed; z-index: 20; right: 24px; bottom: 22px; transform: translateY(15px); opacity: 0; pointer-events: none; padding: 10px 15px; border-radius: 6px; color: #fff; background: var(--navy); box-shadow: 0 7px 20px rgba(18,38,63,.22); transition: opacity .2s ease, transform .2s ease; }
+.toast.show { opacity: 1; transform: translateY(0); }
+.loading { display: grid; place-items: center; min-height: 350px; color: var(--muted); }
+.loading-inline { display: flex; align-items: center; gap: 9px; color: var(--muted); }
+.loading-inline .spinner { width: 17px; height: 17px; margin: 0; border-width: 2px; }
+.spinner { width: 25px; height: 25px; margin-bottom: 10px; border: 3px solid var(--accent-line-soft); border-top-color: var(--teal); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1080px) {
+  .sidebar { width: 215px; flex-basis: 215px; }
+  .content { padding: 23px 20px 30px; }
+  .topbar { padding: 0 20px; }
+  .ai-layout, .schedule-grid { grid-template-columns: 1fr; }
+  .record-ai-layout { grid-template-columns: 1fr; }
+  .record-ai-input-panel, .record-ai-output-panel { height: min(760px, 72vh); min-height: 520px; }
+  .calc-workspace { grid-template-columns: 1fr; }
+  .calc-result { min-height: 130px; }
+}
+@media (max-width: 820px) {
+  .sidebar { position: fixed; z-index: 8; inset: 0 auto 0 0; transform: translateX(-100%); width: 244px; flex-basis: 244px; transition: transform .2s ease; }
+  .app-shell.nav-open .sidebar { transform: translateX(0); }
+  .app-shell.nav-open::after { content: ""; position: fixed; z-index: 7; inset: 0; background: rgba(13,28,45,.35); }
+  .menu-toggle { display: inline-flex; }
+  .topbar { gap: 10px; height: 66px; padding: 0 14px; }
+  .crumb { min-width: 0; }
+  .crumb-overline, .user-role, .header-actions .quiet-btn { display: none; }
+  .user-name { display: none; }
+  .global-search { max-width: none; }
+  .content { padding: 20px 14px 28px; }
+  .page-head { flex-direction: column; }
+  .page-actions { justify-content: flex-start; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .quick-grid, .calc-grid, .tool-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .data-layout, .image-layout, .tool-layout, .calc-layout, .labs-layout, .drugs-layout { grid-template-columns: 1fr; }
+  .data-list, .tool-list { border-right: 0; border-bottom: 1px solid var(--line); }
+  .labs-categories, .labs-items { border-right: 0; border-bottom: 1px solid var(--line); }
+  .labs-categories { max-height: 220px; }
+  .labs-items { max-height: 320px; }
+  .list-scroll, .tool-items { max-height: 260px; }
+  .image-grid { max-height: 300px; }
+  .image-preview { min-height: 400px; }
+  .image-stage { min-height: 350px; }
+  .record-ai-settings-grid, .record-ai-patient-grid, .record-ai-import-grid, .record-ai-structured-grid { grid-template-columns: 1fr; }
+  .record-ai-structured-field:nth-child(n) { grid-column: auto; }
+  .record-ai-image-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .page-title { font-size: 21px; }
+  .stat-grid, .quick-grid, .calc-form, .calc-grid, .tool-grid { grid-template-columns: 1fr; }
+  .header-actions { gap: 5px; }
+  .global-search { order: 3; flex-basis: 100%; }
+  .topbar { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .crumb { flex: 1; }
+  .data-layout { min-height: 0; }
+  .detail-pane, .tool-detail { padding: 18px 15px; }
+  .modal-field-grid { grid-template-columns: 1fr; }
+  .record-ai-controlbar { align-items: stretch; }
+  .record-ai-control-group { width: 100%; justify-content: space-between; }
+  .record-ai-control-group .record-ai-segment { flex: 1; }
+  .record-ai-segment button { flex: 1; padding-left: 6px; padding-right: 6px; }
+  .record-ai-mode-note { min-width: 0; }
+  .record-ai-voice-actions { flex-direction: column; }
+  .record-ai-source-head { flex-direction: column; }
+  .record-ai-bridge { flex-direction: column; }
+  .record-ai-bridge-actions { width: 100%; justify-content: flex-start; }
+  .record-ai-input-panel, .record-ai-output-panel { height: 68vh; min-height: 480px; }
+  .record-ai-output-actions { width: 100%; justify-content: flex-start; }
+}
+
+/* 速查工具表格型板块：医学缩写 / ICD-10 / 检验危急值 */
+.tool-layout.table-mode { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+.tool-table-head { position: sticky; top: 0; z-index: 1; display: grid; gap: 10px; align-items: center; padding: 8px 11px; border-bottom: 1px solid var(--line); background: var(--canvas); color: var(--muted); font-size: 11px; font-weight: 700; }
+.tool-row { display: grid; gap: 10px; align-items: center; }
+.tool-cell { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool-cell.primary { color: var(--navy); font-weight: 700; }
+.tool-cell.wrap { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; line-height: 1.5; }
+
+/* 临床医嘱右侧内容栏配色 */
+#content[data-module="clinical_orders"] .detail-pane {
+  background: linear-gradient(180deg, var(--teal-pale) 0, var(--canvas) 240px, var(--card) 520px);
+}
+/* 临床医嘱右侧：标题与内容颜色分层，一眼看清层级 */
+#content[data-module="clinical_orders"] .detail-title { color: var(--navy-soft); letter-spacing: .4px; }
+#content[data-module="clinical_orders"] .detail-title::after {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 3px;
+  margin-top: 9px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--coral));
+}
+#content[data-module="clinical_orders"] .detail-section h3 { color: var(--accent-deep); font-size: 13.5px; }
+#content[data-module="clinical_orders"] .detail-section h3::before { background: var(--teal); }
+#content[data-module="clinical_orders"] .detail-text { color: #2c3a47; }
+#content[data-module="clinical_orders"] .detail-text strong { color: #b8502c; }
+/* 临床医嘱右侧：条目文字去掉方框底板，只保留文字与行距 */
+#content[data-module="clinical_orders"] .detail-item {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+#content[data-module="clinical_orders"] .detail-list { gap: 3px; }
+
+/* 临床医嘱 · 右侧栏：顶部「内容来源」栏 + 独立滚动的正文区
+   栏体贴齐面板上/左/右内边缘，因此其上下两条横线与面板横线完全对齐 */
+#content[data-module="clinical_orders"] .detail-pane {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  scrollbar-gutter: auto; /* 面板自身不预留滚动条槽位，顶部栏才能贴齐面板右边缘 */
+}
+#content[data-module="clinical_orders"] .order-pane-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 22px 24px;
+}
+#content[data-module="clinical_orders"] .order-source-bar {
+  position: static;
+  flex: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--teal-pale), var(--canvas));
+  box-shadow: 0 3px 10px rgba(15, 45, 60, .06);
+}
+.order-source-field { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.order-source-label { color: var(--navy); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.order-source-bar .field-select { width: auto; min-width: 178px; max-width: 260px; background: #fff; }
+.order-source-bar .field-select:disabled { color: var(--muted); background: #f6f8f9; cursor: not-allowed; }
+.order-variant-field { flex: 1 1 210px; }
+.order-variant-field .field-select { min-width: 190px; max-width: 360px; }
+.order-source-bar .order-source-note { background: #fff; color: var(--accent-deep); }
+.order-source-bar .order-source-note.warn { color: #a9700f; background: #fff8ea; }
+
+/* 临床医嘱 · 同名多版本切换（临智宝等同名不同科室合并条目）*/
+#content[data-module="clinical_orders"] .order-version-bar {
+  background: linear-gradient(180deg, #f2f7fa, #eaf2f6);
+  box-shadow: none;
+  border-bottom-color: #d7e6ea;
+}
+#content[data-module="clinical_orders"] .order-version-bar .order-source-label { color: var(--accent-deep); }
+#content[data-module="clinical_orders"] .order-version-bar .order-source-note { color: #5b6b74; }
+@media (max-width: 520px) {
+  #content[data-module="clinical_orders"] .order-source-bar { margin: 0; padding: 10px 15px; }
+  #content[data-module="clinical_orders"] .order-pane-body { padding: 18px 15px; }
+  .order-source-bar .field-select { min-width: 150px; }
+  .order-variant-field { flex: 1 1 100%; }
+  .order-variant-field .field-select { width: 100%; min-width: 0; max-width: none; }
+}
+
+/* 临床医嘱 · 左侧收藏入口 + 收藏标记 */
+.fav-filter { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 11px 13px 0; padding: 8px 11px; border: 1px solid #f0dcb4; border-radius: 6px; background: #fffaf1; color: #a9700f; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.fav-filter:hover { background: #fff5e2; }
+.fav-filter.active { border-color: #d9a94a; background: #fdf0d5; color: #82550a; box-shadow: inset 0 0 0 1px #e8c887; }
+.fav-filter .fav-count { padding: 1px 8px; border-radius: 999px; background: #fff; color: #a9700f; font-size: 11.5px; }
+.row-star { display: none; color: #e0a12a; font-size: 11px; }
+.row-star.on { display: inline; }
+
+/* 临床医嘱 · 右侧编辑 / 收藏按钮 */
+#content[data-module="clinical_orders"] .order-actions { flex-wrap: wrap; align-items: center; }
+.head-tools { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.head-tools:empty { display: none; }
+.fav-btn.on { border-color: #e0bd70; background: #fff8e8; color: #a9700f; }
+.edited-pill { background: #fdeee7; color: #b8502c; }
+.order-edit-form { display: grid; gap: 13px; margin-top: 14px; }
+.edit-field { display: grid; gap: 5px; }
+.edit-label { color: var(--accent-deep); font-size: 12.5px; font-weight: 700; }
+.edit-input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: #2c3a47; font: inherit; font-size: 13px; line-height: 1.7; resize: vertical; }
+.edit-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--accent-shadow); }
+.edit-title-input { font-weight: 700; color: var(--navy-soft); }
+.order-edit-hint { margin-top: 10px; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+
+/* 速查工具 · 慢病分层管理 */
+.risk-panel { padding: 18px 20px 22px; min-height: 560px; }
+.risk-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.risk-header span { color: var(--navy); font-size: 16px; font-weight: 800; }
+.risk-header small { color: var(--muted); font-size: 12px; }
+.risk-form { display: grid; gap: 14px; margin-top: 16px; }
+.risk-group { margin: 0; padding: 11px 13px 13px; border: 1px solid var(--line); border-radius: 6px; background: #fbfdfd; }
+.risk-group legend { padding: 0 6px; color: var(--navy); font-size: 12px; font-weight: 700; }
+.risk-group.warm { border-color: #f3d7cb; background: #fffaf7; }
+.risk-group.warm legend { color: #b8502c; }
+.risk-group.warn { border-color: #f5e2c8; background: #fffcf6; }
+.risk-group.warn legend { color: #a9700f; }
+.risk-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 7px 14px; }
+.risk-option { display: flex; align-items: center; gap: 7px; color: #465464; font-size: 12.5px; cursor: pointer; }
+.risk-option input[type="checkbox"], .risk-option input[type="radio"] { margin: 0; accent-color: var(--teal); flex: 0 0 auto; }
+.risk-option:hover span { color: var(--teal-dark); }
+.risk-age .risk-option { max-width: 260px; }
+.risk-age .field-input { width: 84px; padding: 5px 8px; }
+.risk-hint { margin-top: 8px; color: #95a5a6; font-size: 11.5px; white-space: pre-line; }
+.risk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.risk-caption { color: #95a5a6; font-size: 11.5px; }
+.risk-result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.risk-result-head > span:first-child { color: var(--navy); font-size: 14px; font-weight: 800; }
+.risk-result-head .outline-btn { margin-left: auto; }
+.risk-result { margin-top: 10px; }
+.risk-result .detail-placeholder { padding: 22px 18px; border: 1px dashed var(--line); border-radius: 6px; background: var(--canvas); color: var(--muted); font-size: 12.5px; line-height: 1.9; white-space: pre-line; text-align: left; }
+.risk-output { margin: 0; padding: 16px 18px; border: 1px solid #dbe6ea; border-radius: 6px; background: #fbfdfd; color: #33414f; font-family: "Microsoft YaHei", Consolas, monospace; font-size: 12.5px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* 临床医嘱 · 参考专著：疾病标题右上角胶囊按钮（医速查1.0.12「疾病速查」同款交互） */
+.ref-book-badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-left: 12px; vertical-align: middle; }
+.ref-book-badge-btn { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border: 1px solid var(--accent-line); border-radius: 999px; background: #fff; color: var(--accent-deep); font-size: 12px; font-weight: 600; line-height: 1.6; cursor: pointer; transition: background .15s ease, box-shadow .15s ease, transform .15s ease; }
+.ref-book-badge-btn:hover { background: var(--teal-pale); box-shadow: 0 2px 9px rgba(15,45,60,.14); }
+.ref-book-badge-btn:active { transform: translateY(1px); }
+.ref-badge-icon { font-size: 12px; line-height: 1; }
+
+/* 参考专著弹窗（showModal 承载，宽一点方便看表格） */
+.modal.ref-modal { width: min(880px, 100%); }
+.ref-section { margin-bottom: 20px; }
+.ref-section:last-child { margin-bottom: 4px; }
+.ref-section-label { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--line); color: var(--accent-deep); font-size: 13.5px; font-weight: 700; letter-spacing: .3px; }
+.ref-rx-card { margin-bottom: 12px; border: 1px solid #d8e8e7; border-radius: 8px; background: #fbfdfd; overflow: hidden; }
+.ref-rx-card:last-child { margin-bottom: 0; }
+.ref-rx-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-bottom: 1px solid #dbeae9; background: linear-gradient(180deg, #eaf4f3, #f2f8f8); }
+.ref-rx-title { color: var(--navy-soft); font-size: 13px; font-weight: 700; }
+.ref-rx-copy-btn, .ref-copy-all-btn { flex: 0 0 auto; padding: 3px 11px; border: 1px solid var(--accent-line); border-radius: 999px; background: #fff; color: var(--accent-deep); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+.ref-rx-copy-btn:hover, .ref-copy-all-btn:hover { background: var(--teal-pale); }
+.ref-copy-all-btn { margin-right: 9px; }
+.ref-rx-body { padding: 11px 13px; color: #2c3a47; font-size: 13px; line-height: 1.8; }
+.ref-markdown > *:first-child { margin-top: 0; }
+.ref-markdown > *:last-child { margin-bottom: 0; }
+.ref-markdown p { margin: 0 0 7px; }
+.ref-markdown ul, .ref-markdown ol, .ref-notes-list { margin: 0 0 8px; padding-left: 21px; color: #2c3a47; font-size: 13px; line-height: 1.85; }
+.ref-markdown li, .ref-notes-list li { margin-bottom: 4px; }
+.ref-markdown strong, .ref-rx-body strong, .ref-notes-list strong { color: #b8502c; }
+.ref-markdown code { padding: 1px 5px; border-radius: 3px; background: #eef5f5; color: #b8502c; font-size: 12px; }
+.ref-h { margin: 11px 0 6px; color: var(--navy-soft); font-size: 13px; font-weight: 700; }
+.ref-hr { margin: 11px 0; border: 0; border-top: 1px dashed #d3e4e3; }
+.ref-quote { margin: 7px 0; padding: 7px 11px; border-left: 3px solid var(--teal); border-radius: 0 4px 4px 0; background: var(--teal-pale); color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+.ref-table-wrap { margin: 9px 0; overflow-x: auto; }
+.ref-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ref-table th, .ref-table td { padding: 6px 9px; border: 1px solid #dbeae9; text-align: left; vertical-align: top; line-height: 1.65; }
+.ref-table th { background: var(--teal-pale); color: var(--navy-soft); font-weight: 700; white-space: nowrap; }
+.ref-table tbody tr:nth-child(even) { background: var(--canvas); }
+@media (max-width: 520px) {
+  .ref-book-badges { margin-left: 0; margin-top: 8px; }
+  .ref-rx-header { flex-wrap: wrap; }
+}
+/* 临床医嘱 · 内容来源「临床小助手」= 与 临床小助手_v3.3.4 的临床医嘱同款配色/字重
+   取值来自 临床小助手_v3.3.4 mk_text 的标签定义：
+   s_blue #1a5276 / s_green #1e8449 / s_red #c0392b / s_purple #6c3483 / s_orange #af601a
+   正文色 #333；标题字号 +1、加粗。仅对 .src-assistant 生效，其他来源不受影响。 */
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section { --sec: #2e4053; --item: #333333; }
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-text,
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-item { color: var(--item); }
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-text strong { color: inherit; }
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section h3 {
+  color: var(--sec); font-size: 14.5px; font-weight: 700; letter-spacing: .2px;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section h3::before {
+  background: var(--sec); height: 15px;
+}
+/* 疾病概述 / 输液方案 → s_blue（条目同色） */
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="summary"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="infusion"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="iv_meds"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="iv_drugs"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="iv_meds_extra"] { --sec: #1a5276; --item: #1a5276; }
+/* 常见症状 / 口服药物 → s_green（条目同色） */
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="symptoms"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="oral_medication"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="oral_meds"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="oral_drugs"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="oral_meds_extra"] { --sec: #1e8449; --item: #1e8449; }
+/* 诊断要点 / 治疗原则 → s_purple（条目正文色） */
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="diagnostic_points"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="diagnosis"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="treatment"] { --sec: #6c3483; }
+/* 管理建议 → s_orange（条目正文色） */
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="management"] { --sec: #af601a; }
+/* 注意事项 / 急诊处理 → s_red（条目同色） */
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="notes"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="precautions"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="emergency"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="emergency_process"],
+#content[data-module="clinical_orders"] .order-pane-body.src-assistant .detail-section[data-field="emergency_flow"] { --sec: #c0392b; --item: #c0392b; }
+
+
+/* 临床医嘱 · 内容来源「医速查」= 与 医速查1.0.12 疾病速查的「常用药物参考」同款表格布局
+   取值来自 医速查1.0.12 style.css：--border-color #dcdfe6 / --bg-panel-sub #f8fafc
+   / --text-main #1e293b / --text-sub #475569。仅对 .src-ysc 生效。 */
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-medtable .table-responsive {
+  width: 100%; overflow-x: auto; margin: 10px 0;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-medtable .med-table {
+  width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-medtable .med-table th {
+  background-color: #f8fafc; color: #1e293b; font-weight: 600;
+  padding: 6px 10px; border: 1px solid #dcdfe6;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-medtable .med-table td {
+  padding: 6px 10px; border: 1px solid #dcdfe6; color: #1e293b; line-height: 1.7;
+  vertical-align: top; white-space: normal;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-medtable .med-table tr:nth-child(even) td {
+  background-color: #f8fafc;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-medtable .med-table strong { color: #1e293b; }
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-medtable .markdown-callout {
+  margin: 11px 0 13px; padding: 7px 10px; color: #475569;
+  border-left: 3px solid #dcdfe6; background: transparent; border-radius: 0;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-medtable .markdown-callout strong { color: #475569; }
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-medtable .detail-text { white-space: pre-line; }
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-medtable .med-version-tag {
+  margin: 12px 0 6px; color: #475569; font-weight: 700; font-size: 13px;
+}
+/* 临床医嘱 · 内容来源「临床工具整合版-v3.29」= 与桌面 临床工具整合版 v3.30 的临床医嘱同款配色 / 字重 / 布局
+   取值来自 v3.30 EXE(Nuitka) 内 tag 定义表：
+     header #2c3e50 bold / infusion #2980b9 bold / medication #27ae60 bold / treatment #8e44ad bold
+     tcm #27ae60 bold / management #d35400 bold / warning #c0392b bold / emergency #e74c3c bold + bg #fdecea
+     t_body · t_item #2c3e50 / t_tbl #1f618d / t_tblh #0e6251 bold + bg #eafaf1 / t_num #b9770e bold
+     t_warn #c0392b bold / t_src #95a5a6
+   仅对 .src-default 生效，「临床小助手 / 医速查 / 临智宝」三个来源不受影响。 */
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section { --sec: #2c3e50; --item: #2c3e50; margin-top: 20px; }
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section h3 {
+  color: var(--sec); font-size: 14px; font-weight: 700; letter-spacing: .2px; margin-bottom: 7px;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section h3::before {
+  background: var(--sec); height: 15px;
+}
+/* 正文 / 条目：v3.30 的 t_body 与 t_item 同为 #2c3e50；pre-wrap 保留原文缩进（桌面版是文本控件） */
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-text,
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-item {
+  color: var(--item); white-space: pre-wrap;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-text strong,
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-item strong { color: inherit; }
+/* 行首「标签：」→ v3.30 t_num(#b9770e) 加粗 */
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section .detail-text strong.t-num,
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section .detail-item strong.t-num { color: #b9770e; font-weight: 700; }
+/* 用药条目之间的空行：压成 6px 固定间距（原来是一整行高 ≈23px），其余行距不动 */
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-text .t-ln { display: block; }
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-text .t-gap { display: block; height: 6px; }
+/* 竖线行 → v3.30 _insert_table：首行表头(t_tblh)，其余表体(t_tbl) */
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-tbl {
+  width: 100%; margin: 9px 0; border-collapse: collapse; font-size: 13px; line-height: 1.7;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-tbl th {
+  color: #0e6251; background: #eafaf1; font-weight: 700; text-align: left;
+  padding: 4px 9px; border-bottom: 1px solid #d9ece2; vertical-align: top;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-tbl td {
+  color: #1f618d; padding: 4px 9px; border-bottom: 1px solid #eef2f6; vertical-align: top;
+}
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-tbl strong { color: inherit; }
+/* 栏目 → v3.30 tag 上色（_sec 调用序：summary/symptoms/diagnosis/physical_exam/lab_tests→header …） */
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="nursing"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="management"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="referral"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="clinical_tips"] { --sec: #d35400; }
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="diet"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="oral_medication"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="oral_meds"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="oral_drugs"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="oral_meds_extra"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="medication"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="medication_ref"] { --sec: #27ae60; }
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="infusion"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="iv_meds"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="iv_drugs"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="iv_meds_extra"] { --sec: #2980b9; }
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="treatment"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="treatment_note"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="differential"] { --sec: #8e44ad; }
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="tcm_fangji"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="tcm_fa"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="tcm_xue"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="tcm_show"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="tcm_rehab"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="acupuncture"] { --sec: #27ae60; }
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="notes"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="precautions"] { --sec: #c0392b; }
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="emergency"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="emergency_process"],
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="emergency_flow"] { --sec: #e74c3c; }
+/* 急诊抢救：v3.30 的 emergency tag 带 #fdecea 底色（浅色铺底，无边框，不是方框） */
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="emergency"] .detail-text,
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="emergency_process"] .detail-text,
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="emergency_flow"] .detail-text {
+  background: #fdecea; padding: 8px 11px;
+}
+/* 参考指南 / 来源注 → v3.30 t_src(#95a5a6) */
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="guideline_ref"] { --sec: #95a5a6; }
+#content[data-module="clinical_orders"] .order-pane-body.src-default .detail-section[data-field="guideline_ref"] .detail-text { color: #95a5a6; }
+
+/* ======================================================================
+   症状鉴别 · 右侧栏 = 顶部「内容来源」选择框 + 独立滚动的正文区
+   结构照临床医嘱（.order-source-bar / .order-pane-body 同款），
+   换成症状鉴别自己的 .symptom-source-bar / .symptom-pane-body。
+   三个来源（临床工具整合版 / 临床小助手 / 医速查）分别对齐各自
+   原客户端的文字颜色、文字加重与布局。全部规则只作用于本模块。
+   ====================================================================== */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .detail-pane {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 22px 24px;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-source-bar {
+  position: static;
+  flex: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--teal-pale), var(--canvas));
+  box-shadow: 0 3px 10px rgba(15, 45, 60, .06);
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-source-bar .order-source-note { background: #fff; color: var(--accent-deep); }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-source-bar .order-source-note.warn { color: #a9700f; background: #fff8ea; }
+@media (max-width: 520px) {
+  #content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-source-bar { margin: 0; padding: 10px 15px; }
+  #content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body { padding: 18px 15px; }
+}
+
+/* 症状鉴别 · 来源「临床工具整合版」= 桌面 临床工具整合版 v3.30 的症状鉴别同款
+   取值来自 v3.30 EXE 内 _sec 调用序的 tag 定义表：
+     【所属分类】#7f8c8d / 通用标题 #9b59b6 bold / 正文 #2c3e50
+     【⚠ 警示症状】#e74c3c bold + 正文 #c0392b + 底 #fdf2f2
+     【💊 处理方向】#27ae60 bold + 正文 #2c3e50 + 底 #f0fdf4
+   仅对 .src-default 生效。 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-section { --sec: #2c3e50; --item: #2c3e50; margin-top: 20px; }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-section h3 {
+  color: var(--sec); font-size: 14px; font-weight: 700; letter-spacing: .2px; margin-bottom: 7px;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-section h3::before {
+  background: var(--sec); height: 15px;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-text,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-item { color: var(--item); white-space: pre-wrap; }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-text strong,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-item strong { color: inherit; }
+/* 行首「标签：」→ v3.30 t_num(#b9770e) 加粗 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-section .detail-text strong.t-num,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-section .detail-item strong.t-num { color: #b9770e; font-weight: 700; }
+/* 空行压成固定小间距，条目之间不空旷 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-text .t-ln { display: block; }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-text .t-gap { display: block; height: 6px; }
+/* 竖线行 → v3.30 _insert_table：首行表头(t_tblh #0e6251 / 底 #eafaf1)，表体(t_tbl #1f618d) */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-tbl {
+  width: 100%; margin: 9px 0; border-collapse: collapse; font-size: 13px; line-height: 1.7;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-tbl th {
+  color: #0e6251; background: #eafaf1; font-weight: 700; text-align: left;
+  padding: 4px 9px; border-bottom: 1px solid #d9ece2; vertical-align: top;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-tbl td {
+  color: #1f618d; padding: 4px 9px; border-bottom: 1px solid #eef2f6; vertical-align: top;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-tbl strong { color: inherit; }
+/* 栏目 → v3.30 症状鉴别各 tag 上色 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-section[data-field="category"] { --sec: #7f8c8d; }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-section[data-field="red_flags"] { --sec: #e74c3c; --item: #c0392b; }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-section[data-field="red_flags"] .detail-text {
+  background: #fdf2f2; padding: 8px 11px;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-section[data-field="treatment"] { --sec: #27ae60; --item: #2c3e50; }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-default .detail-section[data-field="treatment"] .detail-text {
+  background: #f0fdf4; padding: 8px 11px;
+}
+
+/* 症状鉴别 · 来源「临床小助手」= 临床小助手_v3.3.4 的症状鉴别同款配色 / 字重
+   取值来自 临床小助手_v3.3.4 mk_text 的标签定义：
+     s_blue #1a5276 / s_green #1e8449 / s_red #c0392b / s_purple #6c3483 / s_orange #af601a
+   正文色 #333；标题字号 +1、加粗。仅对 .src-assistant 生效。 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section { --sec: #2e4053; --item: #333333; }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-text,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-item { color: var(--item); }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-text strong { color: inherit; }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section h3 {
+  color: var(--sec); font-size: 14.5px; font-weight: 700; letter-spacing: .2px;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section h3::before {
+  background: var(--sec); height: 15px;
+}
+/* 常见病因 / 鉴别要点 → s_purple（仅标题） */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section[data-field="common_causes"],
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section[data-field="differential"] { --sec: #6c3483; }
+/* 警示症状 → s_red（标题与正文同色） */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section[data-field="red_flags"] { --sec: #c0392b; --item: #c0392b; }
+/* 推荐检查 → s_orange（仅标题） */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section[data-field="recommended_tests"] { --sec: #af601a; }
+/* 处理方向 → s_green（标题与正文同色） */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section[data-field="treatment"] { --sec: #1e8449; --item: #1e8449; }
+/* 其余杂键（注意事项 / 急诊处理等）→ s_red，保证不落回默认色 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section[data-field="notes"],
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section[data-field="precautions"],
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-assistant .detail-section[data-field="emergency"] { --sec: #c0392b; --item: #c0392b; }
+
+/* 症状鉴别 · 来源「医速查」= 医速查1.0.12 症状速查的 markdown 正文阅读体验
+   取值来自 医速查1.0.12 style.css：--text-main #1e293b / --text-sub #475569
+   / --text-muted #64748b / --border-color #dcdfe6 / --bg-panel-sub #f8fafc
+   / --danger-color #dc2626 / --primary #409eff。仅对 .src-ysc 生效。 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc {
+  --text-main: #1e293b;
+  --text-sub: #475569;
+  --text-muted: #64748b;
+  --border-color: #dcdfe6;
+  --bg-panel-sub: #f8fafc;
+  --danger-color: #dc2626;
+  --primary-color: #409eff;
+  --primary-text: #409eff;
+  --content-font-size: 15px;
+  --content-line-height: 1.68;
+}
+
+/* 隔离版疾病速查：紧凑 Markdown 阅读体验，仅作用于疾病正文。 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article {
+  max-width: 980px;
+  font-size: var(--content-font-size, 15px);
+  line-height: var(--content-line-height, 1.68);
+  padding-bottom: 24px;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .markdown-title,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 1.45em !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em;
+  padding: 0 0 12px !important;
+  margin: 0 0 18px !important;
+  color: var(--text-main) !important;
+  background: transparent !important;
+  border-left: none !important;
+  border-bottom: 2px solid var(--border-color) !important;
+  border-radius: 0 !important;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .article-main-title small,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .article-main-title .markdown-subtitle,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .markdown-title small,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .markdown-title .markdown-subtitle,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-title small,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-title .markdown-subtitle {
+  font-size: 0.52em !important;
+  font-weight: 400 !important;
+  color: var(--text-muted) !important;
+  margin-left: 8px !important;
+  vertical-align: 0.08em !important;
+  letter-spacing: 0 !important;
+  display: inline-block;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article p {
+  margin: 5px 0 10px;
+}
+
+/* 症状速查的“【概述】”标签仅作引言标记，阅读时隐藏标签文字、保留定义正文 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article > p:first-of-type > strong:first-child {
+  display: none;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article strong {
+  font-weight: 700;
+  color: inherit;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article em {
+  color: var(--text-sub);
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading {
+  color: var(--text-main);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading.h2 {
+  font-size: 1.18em;
+  margin: 27px 0 11px;
+  padding: 0 0 7px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading.h3 {
+  font-size: 1.06em;
+  margin: 21px 0 8px;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading.h4 {
+  font-size: 0.96em;
+  margin: 16px 0 6px;
+  font-weight: 700;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading.is-warning {
+  color: var(--danger-color);
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading.h2.is-reference {
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 32px 0 6px;
+  padding: 0 0 5px;
+  border-bottom: 1px dashed var(--border-color);
+  letter-spacing: 0.02em;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading.h2.is-reference + ul,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading.h2.is-reference + ol,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading.h2.is-reference + p {
+  font-size: 0.82em;
+  color: var(--text-muted);
+  margin: 4px 0 12px 1.25em;
+  line-height: 1.55;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading.h2.is-reference + ul li,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-heading.h2.is-reference + ol li {
+  margin: 2px 0;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-callout {
+  margin: 11px 0 13px;
+  padding: 7px 10px;
+  color: var(--text-sub);
+  border-left: 3px solid var(--border-color);
+  background: transparent;
+  border-radius: 0;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-callout p {
+  margin: 0;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-callout.is-warning {
+  border-left-color: var(--danger-color);
+  background: rgba(220, 38, 38, 0.06);
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article ul,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article ol {
+  margin: 5px 0 10px 1.35em;
+  padding-left: 0.65em;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article li {
+  margin: 3px 0;
+  padding-left: 1px;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article li::marker {
+  color: var(--text-muted);
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-table {
+  min-width: max-content;
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-table th,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-table td {
+  padding: 5px 8px;
+  vertical-align: top;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .table-responsive {
+  margin: 9px 0 12px;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article code {
+  padding: 1px 4px;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  background: var(--bg-panel-sub);
+  color: var(--text-main);
+  font-family: Consolas, Monaco, "Courier New", monospace;
+  font-size: 0.91em;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .code-block {
+  margin: 9px 0 12px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-panel-sub);
+  white-space: pre;
+}
+
+/* 兜底：正文所有独立 img 均保持小缩略图尺寸 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .med-article img,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .markdown-article img,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article img {
+  width: 190px !important;
+  max-width: 190px !important;
+  height: 125px !important;
+  max-height: 125px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--border-color) !important;
+  margin: 8px 0 12px !important;
+  display: inline-block !important;
+  object-fit: cover !important;
+  background-color: var(--bg-panel-sub) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  cursor: zoom-in !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .med-article img:hover,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .markdown-article img:hover,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article img:hover {
+  transform: scale(1.03) !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12) !important;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .code-block code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-math-block {
+  margin: 10px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-mermaid {
+  margin: 10px 0;
+  padding: 10px;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-panel-sub);
+}
+
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article a {
+  color: var(--primary-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body[data-tone="dark"] #content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .katex,
+body[data-tone="dark"] #content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .katex * {
+  color: var(--text-main);
+}
+
+/* 症状鉴别 · 医速查正文标题右侧的参考专著胶囊（📖）与标题同排 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .markdown-title .ref-book-badges { flex: 0 0 auto; }
+
+
+/* 医速查正文分隔线（--- / .markdown-hr）：沿用原版 .med-hr 规格 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article .markdown-hr,
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body.src-ysc .disease-markdown-article hr.markdown-hr {
+  display: block;
+  border: none !important;
+  border-top: 1px dashed var(--border-color) !important;
+  height: 0 !important;
+  margin: 12px 0 !important;
+  background: transparent !important;
+  opacity: 1 !important;
+}
+
+
+/* 医疗文书 · 编辑模式与打印 */
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body .doc-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body .doc-editor {
+  width: 100%;
+  min-height: 62vh;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color, #dcdfe6);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-main, #1e293b);
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: var(--content-font-size, 14px);
+  line-height: 1.75;
+  resize: vertical;
+}
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body .doc-editor:focus { outline: 2px solid var(--primary, #409eff); outline-offset: 1px; }
+#content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body .doc-edited-text { white-space: pre-wrap; }
+body[data-tone="dark"] #content:is([data-module="symptom_differential"],[data-module="guidelines"],[data-module="procedures"],[data-module="emergency"],[data-module="medical_docs"],[data-module="outpatient"]) .symptom-pane-body .doc-editor { background: #1b2430; color: var(--text-main); }
+
+@media print {
+  .sidebar, .topbar, .page-head, .data-list, .toast-stack, .modal-backdrop, .order-source-bar { display: none !important; }
+  .workspace { margin: 0 !important; padding: 0 !important; }
+  #content { overflow: visible !important; height: auto !important; padding: 0 !important; }
+  #content .data-layout { display: block !important; padding: 0 !important; gap: 0 !important; }
+  #content .detail-pane { border: none !important; box-shadow: none !important; background: #fff !important; }
+  #content .detail-pane .symptom-pane-body,
+  #content .detail-pane .order-pane-body {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+}
+
+
+/* ── 医学计算 · 临床工具整合版 v3.30 计算器 ───────────────────────── */
+.calc-layout.calc330 { grid-template-columns: 250px minmax(0, 1fr); gap: 12px; }
+.calc-layout.calc330 .calc-menu { display: flex; flex-direction: column; gap: 8px; padding: 0 0 8px; min-height: 0; overflow: hidden; }
+.calc-menu-head {
+  padding: 8px 10px;
+  border-radius: 5px 5px 0 0;
+  background: #8e44ad;
+  color: #fff;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+.calc-layout.calc330 .calc-search { margin: 0 8px; }
+.calc-menu-scroll { flex: 1 1 auto; min-height: 0; padding: 0 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.calc-menu-group {
+  padding: 6px 4px 3px;
+  color: #8e44ad;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+}
+.calc-layout.calc330 .calc-menu-item { padding: 7px 8px; font-size: 12px; }
+.calc-pane { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.calc-pane-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.calc-title {
+  color: #8e44ad;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+.calc-head-actions { display: flex; gap: 6px; align-items: center; }
+.calc-pin-btn.pinned { color: #8e44ad; border-color: #d2b4de; }
+.calc-input-frame { padding: 12px; border: 1px solid var(--line, #e2e8ec); border-radius: 7px; background: #f8f9fa; }
+.calc-empty-hint { color: var(--muted, #6b7a86); font-size: 11px; }
+.calc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.calc-select { min-width: 0; }
+.calc-result-frame { min-height: 150px; padding: 14px; border: 1px solid #b8ddda; border-radius: 7px; background: #f4fbfa; }
+.calc330-result { color: #27ae60; font-size: 13px; font-weight: 700; }
+.calc330-warn { color: #e74c3c; font-size: 11px; font-weight: 700; }
+.calc330-info { color: #2980b9; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; font-size: 11px; font-weight: 400; }
+.calc-placeholder {
+  padding: 40px 10px;
+  color: #8e44ad;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+body[data-tone="dark"] .calc-input-frame { background: #1b2430; border-color: #2b3a49; }
+body[data-tone="dark"] .calc-result-frame { background: #16222c; border-color: #2b4a4a; }
+body[data-tone="dark"] .calc-layout.calc330 .calc-menu-item:hover { background: #1b2430; }
+body[data-tone="dark"] .calc-layout.calc330 .calc-menu-item.active { background: #23313d; }
+
+/* ── 医疗文书打印预览：版式对齐「临床工具整合版 v3.30」 ─────────────────── */
+.doc-preview { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; background: #e8e8e8; }
+.doc-preview[hidden] { display: none !important; }
+.doc-preview-stage { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 20px; }
+.doc-preview .page {
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 18mm 20mm;
+  background: #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+  zoom: var(--pv-zoom, 1.35);
+  color: #000;
+  font-family: "宋体", "SimSun", "微软雅黑", serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.doc-preview .doc-title { text-align: center; font-size: 22px; font-weight: bold; letter-spacing: 8px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #000; }
+.doc-preview .doc-content { font-size: 14px; line-height: 2; white-space: normal; word-wrap: break-word; font-family: "宋体", "SimSun", serif; }
+.doc-preview-bar { flex: 0 0 auto; padding: 10px 16px 14px; text-align: center; background: #f5f5f5; border-top: 1px solid #d9d9d9; }
+.dp-btn { padding: 10px 30px; font-size: 16px; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+.dp-print { background: #2980b9; }
+.dp-close { background: #95a5a6; margin-left: 10px; }
+.dp-zoom { margin-top: 10px; font-size: 13px; color: #555; }
+.dp-zbtn { padding: 4px 12px; cursor: pointer; }
+.dp-hint { margin-left: 6px; color: #999; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body.doc-preview-open > *:not(#doc-preview) { display: none !important; }
+  body.doc-preview-open #doc-preview { position: static !important; display: block !important; background: #fff !important; }
+  body.doc-preview-open #doc-preview .doc-preview-stage { overflow: visible !important; padding: 0 !important; }
+  body.doc-preview-open #doc-preview .doc-preview-bar { display: none !important; }
+  body.doc-preview-open #doc-preview .page { margin: 0; padding: 18mm 20mm; max-width: none; min-height: auto; box-shadow: none; zoom: 1 !important; }
+  body.doc-preview-open #doc-preview .doc-title { font-size: 20px; }
+  body.doc-preview-open #doc-preview .doc-content { font-size: 13px; line-height: 1.9; }
+}
+
+/* 住院病历 · 右栏「病例选择」旁的模板类型筛选栏 + 本地编辑 */
+.inpatient-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+.inpatient-case-picker, .inpatient-template-picker { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); font-size: 12.5px; font-weight: 700; }
+.inpatient-case-picker .field-select, .inpatient-template-picker .field-select { width: auto; min-width: 150px; max-width: 260px; background: #fff; }
+#content[data-module="inpatient"] .doc-editor-actions,
+#content[data-module="outpatient"] .doc-editor-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+#content[data-module="inpatient"] .doc-editor { width: 100%; min-height: 62vh; box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--border-color, #dcdfe6); border-radius: 8px; background: #fff; color: var(--text-main, #1e293b); font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; font-size: var(--content-font-size, 14px); line-height: 1.75; resize: vertical; }
+#content[data-module="inpatient"] .doc-editor:focus { outline: 2px solid var(--primary, #409eff); outline-offset: 1px; }
+#content[data-module="inpatient"] .doc-edited-text { white-space: pre-wrap; }
+body[data-tone="dark"] #content[data-module="inpatient"] .doc-editor { background: #1b2430; color: var(--text-main); }
+
+/* 医速查来源正文图片：缩到原尺寸一半 */
+#content[data-module="clinical_orders"] .order-pane-body.src-ysc .detail-img { max-width: 50%; }
+
+/* 检验检查：检验/检查/组合解读分段 + 开单助手 */
+.labs-mode-switch { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid var(--accent-line); border-radius: 8px; background: #fff; }
+.seg-btn { min-height: 28px; display: inline-flex; align-items: center; padding: 4px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--teal); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.seg-btn:hover { background: var(--teal-pale); }
+.seg-btn.active, .seg-btn.active:hover { background: var(--teal); color: #fff; }
+
+.modal-lg { width: min(920px, 100%); height: min(640px, 82vh); display: flex; flex-direction: column; overflow: hidden; }
+.modal-lg .modal-head { flex: 0 0 auto; }
+.modal-lg .modal-body { padding: 0; flex: 1 1 auto; min-height: 0; display: flex; }
+.lab-order-helper { display: grid; grid-template-columns: 300px minmax(0, 1fr); width: 100%; height: 100%; min-height: 0; }
+.lab-order-side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--line); background: #fdf6ec; }
+.lab-order-side-head { padding: 12px 14px 8px; }
+.lab-order-side-title { color: #b9560f; font-size: 13px; font-weight: 700; }
+.lab-order-side-note { margin-top: 2px; color: #a1724a; font-size: 11px; }
+.lab-order-side .list-search { margin: 0 12px 8px; }
+.lab-order-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 8px 10px; }
+.lab-order-row { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: #5c3b1e; text-align: left; font-size: 12.5px; }
+.lab-order-row:hover { background: #fdebd0; }
+.lab-order-row.active, .lab-order-row.active:hover { background: #e67e22; color: #fff; font-weight: 700; }
+.lab-order-kind { flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; background: #fdebd0; color: #b9560f; font-size: 10.5px; }
+.lab-order-row.active .lab-order-kind { background: rgba(255,255,255,.3); color: #fff; }
+.lab-order-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lab-order-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #f5f6fa; }
+.lab-order-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: #fff; }
+.lab-order-detail { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px; }
+.lab-order-detail-head { padding-bottom: 10px; border-bottom: 2px solid #e67e22; color: #b9560f; font-size: 15px; font-weight: 700; }
+.lab-order-block { margin-top: 14px; }
+.lab-order-block-head { font-size: 13.5px; font-weight: 700; }
+.lab-order-block.must .lab-order-block-head { color: #c0392b; }
+.lab-order-block.optional .lab-order-block-head { color: #d68910; }
+.lab-order-block.diff .lab-order-block-head { color: #2471a3; }
+.lab-order-list { margin: 6px 0 0; padding-left: 22px; color: #2c3e50; font-size: 13px; line-height: 1.85; }
+.lab-order-tip { margin-top: 16px; padding-top: 10px; border-top: 1px dashed var(--line); color: #7f8c8d; font-size: 12px; }
+.lab-order-empty { padding: 20px; color: #7f8c8d; font-size: 13px; text-align: center; }
+@media (max-width: 860px) {
+  .lab-order-helper { grid-template-columns: 1fr; }
+  .lab-order-side { max-height: 240px; }
+}
+
+/* 检验检查：开单助手醒目按钮（左上角）+ 模式切换移入中间栏标题右侧 */
+.page-head-leading { display: flex; align-items: flex-start; gap: 14px; }
+.page-subtitle-row { display: flex; align-items: center; gap: 12px; }
+.page-subtitle-row .lab-order-launch { min-height: 34px; padding: 6px 16px; font-size: 13px; border-radius: 8px; box-shadow: 0 3px 10px rgba(11, 94, 102, .2); }
+.labs-items .panel-head { justify-content: flex-start; }
+.labs-items .panel-head .labs-mode-switch { flex: 0 0 auto; }
+
+/* 用药助手：中间栏系统分类筛选（窄栏下换行全宽） */
+.drug-filter-row { flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.drug-sys-label { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.drug-sys-filter { width: auto; min-width: 0; flex: 1 1 100%; padding: 6px 8px; font-size: 12px; }
+
+/* 用药助手三栏（药品分类 / 药名 / 详情） */
+.drugs-layout { display: grid; grid-template-columns: 180px 200px minmax(0, 1fr); min-height: 620px; grid-template-rows: minmax(0, 1fr); }
+.drugs-groups, .drugs-items { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.drugs-detail .drug-handbook-article { max-width: 980px; padding-bottom: 24px; color: var(--text-main); font-size: var(--content-font-size, 15px); line-height: var(--content-line-height, 1.68); }
+.drugs-detail .drug-handbook-article .markdown-title { display: none; }
+.drugs-detail .drug-handbook-article .markdown-heading { margin: 20px 0 8px; color: var(--text-main); font-weight: 700; line-height: 1.35; }
+.drugs-detail .drug-handbook-article .markdown-heading.h2 { padding-bottom: 6px; border-bottom: 1px solid var(--border-color); font-size: 1.12em; }
+.drugs-detail .drug-handbook-article p { margin: 6px 0 10px; }
+.drugs-detail .drug-handbook-article ul, .drugs-detail .drug-handbook-article ol { margin: 6px 0 12px 1.35em; padding-left: .65em; }
+.drugs-detail .drug-handbook-article li { margin: 3px 0; }
+.drugs-detail .drug-handbook-article .markdown-hr { margin: 12px 0; border: 0; border-top: 1px dashed var(--border-color); }
+.more-btn { width: calc(100% - 20px); margin: 10px; padding: 9px 10px; border: 1px dashed var(--accent-line); border-radius: 6px; background: #f1f9f8; color: var(--teal-dark); font-size: 12px; }
+.more-btn:hover { background: var(--teal-pale); }
+
+/* ── 医学影像 · 图谱笔记 / 表格笔记 ─────────────────────────── */
+.rad-wrap { display: flex; flex-direction: column; height: calc(100vh - 210px); min-height: 560px; }
+.rad-toolbar { padding: 8px 4px 12px; border-bottom: 1px solid var(--line, #e5e5e5); }
+.rad-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.rad-title { font-size: 18px; font-weight: 700; color: var(--ink, #1c2b2a); }
+.rad-tabs { display: flex; gap: 6px; }
+.rad-tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid #cfdcd9;
+  background: #f5f9f8; color: #23514b; border-radius: 999px; font-size: 13px; cursor: pointer; }
+.rad-tab i { font-style: normal; font-size: 11px; opacity: .65; }
+.rad-tab:hover { background: #e9f3f1; }
+.rad-tab.active { background: #1d6a5f; color: #fff; border-color: #1d6a5f; }
+.rad-sub { margin-top: 4px; font-size: 12px; color: #8a9a98; }
+
+.rad-layout { flex: 1; display: grid; grid-template-columns: 258px minmax(0, 1fr); gap: 16px; min-height: 0; padding-top: 12px; }
+.rad-side { overflow-y: auto; border-right: 1px solid var(--line, #e5e5e5); padding-right: 10px; }
+.rad-side-title { font-size: 12px; font-weight: 700; color: #6b7f7c; letter-spacing: .5px; margin: 0 0 6px 2px; }
+.rad-side-title2 { margin-top: 16px; }
+.rad-ch { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px 10px; margin: 3px 0; border: 0; border-radius: 8px; background: #f3f7f6;
+  color: #274340; font-size: 12.5px; text-align: left; cursor: pointer; line-height: 1.3; }
+.rad-ch:hover { background: #e8f1ef; }
+.rad-ch.active { background: #d7ece7; color: #0d4f46; font-weight: 600; }
+.rad-ch i { font-style: normal; font-size: 10px; opacity: .6; flex: none; }
+
+.rad-search { width: 100%; box-sizing: border-box; padding: 7px 10px; border: 1px solid #cfdcd9;
+  border-radius: 8px; font-size: 12.5px; color: #274340; background: #fff; outline: none; }
+.rad-search:focus { border-color: #1d6a5f; }
+.rad-hits { margin-top: 6px; }
+.rad-hit { display: block; width: 100%; text-align: left; border: 0; background: #f7faf9; border-radius: 8px;
+  padding: 7px 9px; margin: 4px 0; font-size: 11.5px; color: #46605d; cursor: pointer; line-height: 1.45; }
+.rad-hit b { display: block; color: #1d6a5f; font-size: 11.5px; margin-bottom: 1px; }
+.rad-hit:hover { background: #e8f1ef; }
+.rad-no { font-size: 11.5px; color: #94a4a2; padding: 6px 2px; }
+
+.rad-main { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 0 4px 8px; }
+.rad-viewer { display: flex; align-items: center; gap: 10px; padding: 4px 0 10px; flex: none; }
+.rad-pos { flex: 1; text-align: center; font-size: 12.5px; color: #6b7f7c; }
+.rad-nav { border: 1px solid #cfdcd9; background: #f5f9f8; color: #23514b; border-radius: 8px;
+  padding: 6px 12px; font-size: 12.5px; cursor: pointer; flex: none; }
+.rad-nav:hover:not(:disabled) { background: #e9f3f1; }
+.rad-nav:disabled { opacity: .4; cursor: default; }
+
+.rad-zoom { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.rad-zbtn { border: 1px solid #cfdcd9; background: #f5f9f8; color: #23514b; border-radius: 7px;
+  padding: 5px 9px; font-size: 12.5px; cursor: pointer; line-height: 1; }
+.rad-zbtn:hover { background: #e9f3f1; }
+.rad-zlabel { min-width: 46px; text-align: center; font-size: 12px; color: #4d6663; }
+
+.rad-page { flex: 1; min-height: 0; overflow: auto; display: block; text-align: center; padding: 4px 2px 10px; }
+.rad-page img { display: block; max-width: none; height: auto; margin: 0 auto; background: #fff;
+  border: 1px solid #e3e8e6; border-radius: 6px; box-shadow: 0 2px 10px rgba(20,40,35,.06); cursor: zoom-in; }
+.rad-page-nav { display: flex; justify-content: center; align-items: center; gap: 8px; padding-top: 4px; flex: none; }
+.rad-jump { width: 74px; padding: 6px 8px; border: 1px solid #cfdcd9; border-radius: 8px; font-size: 12.5px; }
+.rad-hint { font-size: 11px; color: #9aa9a7; margin-left: 6px; }
+
+.rad-mask { position: fixed; inset: 0; background: rgba(8, 16, 15, .94); display: none;
+  align-items: center; justify-content: center; z-index: 9999; cursor: zoom-out; overflow: auto; }
+.rad-mask.show { display: flex; }
+.rad-mask img { max-width: 96vw; max-height: 92vh; border-radius: 4px; box-shadow: 0 8px 40px rgba(0,0,0,.5); cursor: zoom-in; }
+.rad-mask.zoomed img { max-width: none; max-height: none; width: 180vw; }
+.rad-mask-tip { position: fixed; bottom: 18px; left: 0; right: 0; text-align: center; color: #9ab3ae; font-size: 12px; }
+
+@media (max-width: 900px) {
+  .rad-layout { grid-template-columns: 1fr; }
+  .rad-side { max-height: 220px; border-right: 0; border-bottom: 1px solid var(--line, #e5e5e5); padding-bottom: 10px; }
+}
+
+/* ── 医学影像 · 教程阅读 ─────────────────────────────────── */
+.rad-art { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 6px 20px; }
+.rad-art-title { margin: 4px 0 12px; font-size: 20px; color: #16302c; }
+.rad-art-title small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: #8a9a98; }
+.rad-art p { margin: 0 0 10px; font-size: 14px; line-height: 1.85; color: #2f4643; }
+.rad-figs { margin: 14px 0; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.rad-fig { margin: 0; }
+.rad-art-img { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 6px;
+  border: 1px solid #dfe7e5; background: #000; cursor: zoom-in; }
+.rad-art .rad-figs { align-items: center; }

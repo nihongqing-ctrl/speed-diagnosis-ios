@@ -1,0 +1,7 @@
+node_modules/
+ios-app/node_modules/
+ios-app/www/
+ios-app/ios/
+ios-app/out/
+*.ipa
+.DS_Store

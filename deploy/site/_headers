@@ -1,0 +1,16 @@
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+
+/data/*
+  Cache-Control: public, max-age=604800
+  X-Content-Type-Options: nosniff
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/*.js
+  Content-Type: application/javascript; charset=utf-8
+
+/*.css
+  Content-Type: text/css; charset=utf-8

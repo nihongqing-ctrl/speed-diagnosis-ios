@@ -1,0 +1,62 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 安装依赖
+        working-directory: ios-app
+        run: |
+          npm install
+
+      - name: 复制网页资源
+        working-directory: ios-app
+        run: |
+          npm run sync:web
+
+      - name: 添加 iOS 平台
+        working-directory: ios-app
+        run: |
+          npx cap add ios
+          npx cap sync ios
+
+      - name: 编译（不签名）
+        working-directory: ios-app
+        run: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: 打包成 IPA
+        working-directory: ios-app
+        run: |
+          APP_PATH=$(find ios/App/build -name "App.app" -maxdepth 6 | head -n 1)
+          echo "APP_PATH=$APP_PATH"
+          mkdir -p out/Payload
+          cp -R "$APP_PATH" out/Payload/
+          cd out
+          zip -r ../speed-diagnosis-unsigned.ipa Payload
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: ios-app/speed-diagnosis-unsigned.ipa

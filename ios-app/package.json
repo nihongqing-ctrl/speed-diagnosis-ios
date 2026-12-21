@@ -1,0 +1,17 @@
+{
+  "name": "speed-diagnosis-ios",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync:web": "node scripts/copy-web.js",
+    "ios:add": "npx cap add ios",
+    "ios:sync": "npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

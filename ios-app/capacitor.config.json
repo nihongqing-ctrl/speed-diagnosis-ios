@@ -1,0 +1,14 @@
+{
+  "appId": "com.speedclinic.engine",
+  "appName": "速诊引擎",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "always",
+    "scrollEnabled": true,
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "server": {
+    "iosScheme": "capacitor"
+  }
+}
