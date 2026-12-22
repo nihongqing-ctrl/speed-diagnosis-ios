@@ -19,7 +19,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-629";
+const DATA_REVISION = "20260925-648";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",
@@ -9458,6 +9458,11 @@ async function renderOrders(renderToken = state.renderToken) {
       state.orderVersion = ""; // 点击左栏疾病回到主版本
       document.querySelectorAll("[data-order-index]").forEach((item) => item.classList.toggle("active", Number(item.dataset.orderIndex) === index));
       renderOrderPane(document.querySelector("#content .detail-pane"), records[index], list[index]);
+      if (window.innerWidth < 860) {
+        const c = document.querySelector("#content");
+        if (c) c.dataset.ordersMobile = "detail";
+        window.scrollTo(0, 0);
+      }
     }));
   };
   const shellSig = `${department}|${disease}|${favOnly ? 1 : 0}`;
@@ -12351,3 +12356,87 @@ async function renderRadiology() {
   };
   document.addEventListener("keydown", renderRadiology._key);
 }
+
+// ── 手机端：所有板块 列表→详情 单屏切换 ──────────────────
+(function __mobileRowDelegate() {
+  document.addEventListener("click", (e) => {
+    if (window.innerWidth >= 860) return;
+    const row = e.target && e.target.closest ? e.target.closest(".list-row, .tool-row, .guide-row") : null;
+    if (!row) return;
+    const c = document.querySelector("#content");
+    if (!c) return;
+    c.dataset.ordersMobile = "detail";
+
+    window.scrollTo(0, 0);
+  });
+  // 切模块时重置为列表
+  let __lastModule = null;
+  setInterval(() => {
+    const c = document.querySelector("#content");
+    if (!c) return;
+    const m = c.dataset.module || "";
+    if (m !== __lastModule) { __lastModule = m; if (window.innerWidth < 860) c.dataset.ordersMobile = "list"; }
+  }, 400);
+})();
+
+// ── 手机端：悬浮返回按钮（不被面板重绘影响） ─────────────
+(function __mobileFloatBack() {
+  let btn = null;
+  function ensure() {
+    if (btn) return btn;
+    btn = document.createElement("button");
+    btn.id = "mobileBackBtn";
+    btn.textContent = "← 返回列表";
+    btn.style.cssText = "padding:7px 12px;border-radius:8px;border:1px solid #cfdcd9;background:#fff;font-size:13px;display:none;margin-left:auto;";
+    btn.addEventListener("click", () => {
+      const c = document.querySelector("#content");
+      if (c) c.dataset.ordersMobile = "list";
+      btn.style.display = "none";
+      window.scrollTo(0, 0);
+    });
+    return btn;
+  }
+  setInterval(() => {
+    if (window.innerWidth >= 860) { if (btn) btn.style.display = "none"; return; }
+    const c = document.querySelector("#content");
+    const detail = c && c.dataset.ordersMobile === "detail";
+    const b = ensure();
+    const head = document.querySelector("#content .page-actions") || document.querySelector("#content .page-head");
+    if (head && b.parentElement !== head) head.appendChild(b);
+    b.style.display = detail ? "block" : "none";
+  }, 300);
+})();
+
+// ── 底部悬浮「回到顶部」按钮 ────────────────────────────
+(function __backTopBtn() {
+  var btn = null;
+  function ensure() {
+    if (btn) return btn;
+    btn = document.createElement("button");
+    btn.id = "backTopBtn";
+    btn.textContent = "\u2191 \u56de\u5230\u9876\u90e8";
+    btn.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9998;padding:9px 18px;border-radius:999px;border:1px solid #cfdcd9;background:#fff;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.18);display:none;";
+    btn.addEventListener("click", function () {
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+      var c = document.querySelector("#content");
+      if (c && c.scrollTo) c.scrollTo({ top: 0, behavior: "smooth" });
+      document.querySelectorAll(".detail-pane, .order-pane-body, .list-scroll, .tool-detail").forEach(function (el) {
+        if (el.scrollTo) el.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    document.body.appendChild(btn);
+    return btn;
+  }
+  setInterval(function () {
+    var b = ensure();
+    var c = document.querySelector("#content");
+    var y = window.scrollY || 0;
+    var scrolled = y > 120 || (c && c.scrollTop > 120);
+    if (!scrolled) {
+      document.querySelectorAll(".detail-pane, .order-pane-body, .list-scroll, .tool-detail").forEach(function (el) {
+        if (el.scrollTop > 120) scrolled = true;
+      });
+    }
+    b.style.display = scrolled ? "block" : "none";
+  }, 400);
+})();
