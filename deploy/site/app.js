@@ -1,4 +1,4 @@
-const MODULES = [
+﻿const MODULES = [
   { id: "ai_diagnosis", label: "AI辅助诊疗", icon: "✦", group: "临床工作台" },
   { id: "ai_medical_record", label: "AI智能写病历", icon: "✎", group: "临床工作台", test: true },
   { id: "clinical_orders", label: "临床医嘱", icon: "☷", group: "临床工作台", countKey: "orders" },
@@ -19,7 +19,7 @@ const MODULES = [
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-628";
+const DATA_REVISION = "20260925-629";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",

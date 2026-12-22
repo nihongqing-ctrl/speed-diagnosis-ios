@@ -1704,3 +1704,25 @@ body[data-tone="dark"] #content[data-module="inpatient"] .doc-editor { backgroun
 .rad-art-img { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 6px;
   border: 1px solid #dfe7e5; background: #000; cursor: zoom-in; }
 .rad-art .rad-figs { align-items: center; }
+
+/* ── 手机端适配（iPhone App） ─────────────────────────── */
+@media (max-width: 860px) {
+  html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+  .data-layout { display: flex !important; flex-direction: column !important;
+    height: auto !important; min-height: 0 !important; max-height: none !important; }
+  .data-layout > .data-list { width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+    max-height: 42vh; overflow-y: auto !important; border-right: 0 !important;
+    border-bottom: 1px solid #e3e8e6; }
+  .data-layout > .detail-pane { width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+    max-height: none !important; height: auto !important; overflow: visible !important; padding-top: 10px; }
+  .data-list .list-item, .data-list li, .data-list button, .data-list a { white-space: normal !important;
+    overflow-wrap: anywhere; word-break: break-word; line-height: 1.45 !important; height: auto !important; }
+  .list-toolbar, .detail-head, .panel-title { position: static !important; }
+  .page-head { flex-wrap: wrap; }
+  .page-head h1 { font-size: 20px !important; }
+  details, summary, .data-list * { max-width: 100% !important; }
+  .rad-layout { grid-template-columns: 1fr !important; }
+  .rad-side { max-height: 34vh; }
+  .rad-page img { max-width: 100% !important; }
+  table { display: block; overflow-x: auto; }
+}
