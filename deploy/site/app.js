@@ -19,7 +19,7 @@ const MODULES = [
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-627";
+const DATA_REVISION = "20260925-628";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",
@@ -8747,18 +8747,6 @@ function resetOrderPaneScroll(pane) {
   else if (pane) pane.scrollTop = 0;
 }
 function renderOrderPane(pane, original, merged) {
-  const raw = orderKey(original);
-  const edit = raw ? orderEdits[raw] : null;
-  const key = raw + "|" + (edit && Object.keys(edit).length ? JSON.stringify(edit) : "0") + "|" + (original === merged ? "m0" : "m1");
-  if (!renderOrderPane._c) renderOrderPane._c = new Map();
-  const cache = renderOrderPane._c;
-  if (cache.has(key)) { pane.innerHTML = cache.get(key); return; }
-  renderOrderPaneRaw(pane, original, merged);
-  if (cache.size > 400) cache.clear();
-  cache.set(key, pane.innerHTML);
-}
-
-function renderOrderPaneRaw(pane, original, merged) {
   if (!pane || !original || !merged) return;
   const viewRecord = orderViewRecord() || original;
   const view = viewRecord === original
