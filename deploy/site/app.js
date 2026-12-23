@@ -19,7 +19,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-657";
+const DATA_REVISION = "20260925-658";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",
@@ -12456,13 +12456,13 @@ async function renderRadiology() {
     var c = document.querySelector("#content");
     if (!c || c.dataset.ordersMobile !== "detail") return;
     var t = e.touches[0];
-    if (t.clientX > 40) return;
+    if (t.clientX > 18) return;
     tracking = true; sx = t.clientX; sy = t.clientY;
   }, { passive: true });
   document.addEventListener("touchmove", function (e) {
     if (!tracking) return;
     var t = e.touches[0];
-    if (t.clientX - sx > 80 && Math.abs(t.clientY - sy) < 80) { tracking = false; goBack(); }
+    if (t.clientX - sx > 130 && Math.abs(t.clientY - sy) < 40 && (t.clientX - sx) > Math.abs(t.clientY - sy) * 3) { tracking = false; goBack(); }
   }, { passive: true });
   document.addEventListener("touchend", function () { tracking = false; }, { passive: true });
 })();
