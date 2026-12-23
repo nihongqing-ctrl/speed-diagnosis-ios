@@ -19,7 +19,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-660";
+const DATA_REVISION = "20260925-661";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",
@@ -12439,30 +12439,54 @@ async function renderRadiology() {
     b.style.display = scrolled ? "block" : "none";
   }, 400);
 })();
-
-// ── 手机端：左边缘右滑返回列表 ──────────────────────────
+// ── 手机端：左边缘右滑返回（跟手拖动）───────────────────
 (function __edgeSwipeBack() {
-  var sx = 0, sy = 0, tracking = false;
+  var startX = 0, startY = 0, dragging = false, curX = 0, W = 0, el = null;
+  var EDGE = 18, COMMIT = 0.35;
+  function contentEl() { return document.querySelector("#content"); }
+  function detailMode() { var c = contentEl(); return c && c.dataset.ordersMobile === "detail"; }
+  function snapBack() {
+    if (!el) return;
+    el.style.transition = "transform .2s ease";
+    el.style.transform = "";
+    var cur = el;
+    setTimeout(function () { cur.style.transition = ""; }, 240);
+  }
   function goBack() {
-    var c = document.querySelector("#content");
+    var c = contentEl();
     if (c) c.dataset.ordersMobile = "list";
-    document.querySelectorAll(".drugs-items, .drugs-detail").forEach(function (el) { el.style.removeProperty("display"); });
+    document.querySelectorAll(".drugs-items, .drugs-detail").forEach(function (x) { x.style.removeProperty("display"); });
     var b = document.getElementById("mobileBackBtn");
     if (b) b.style.display = "none";
     window.scrollTo(0, 0);
+    if (el) { el.style.transition = ""; el.style.transform = ""; }
   }
   document.addEventListener("touchstart", function (e) {
     if (!e.touches || e.touches.length !== 1) return;
-    var c = document.querySelector("#content");
-    if (!c || c.dataset.ordersMobile !== "detail") return;
+    if (!detailMode()) return;
     var t = e.touches[0];
-    if (t.clientX > 18) return;
-    tracking = true; sx = t.clientX; sy = t.clientY;
+    if (t.clientX > EDGE) return;
+    dragging = true; startX = t.clientX; startY = t.clientY; curX = 0;
+    el = contentEl(); W = window.innerWidth || 375;
+    if (el) el.style.transition = "";
   }, { passive: true });
   document.addEventListener("touchmove", function (e) {
-    if (!tracking) return;
+    if (!dragging || !el) return;
     var t = e.touches[0];
-    if (t.clientX - sx > 130 && Math.abs(t.clientY - sy) < 40 && (t.clientX - sx) > Math.abs(t.clientY - sy) * 3) { tracking = false; goBack(); }
+    var dx = t.clientX - startX, dy = t.clientY - startY;
+    if (Math.abs(dy) > 60 && Math.abs(dy) > dx) { dragging = false; snapBack(); return; }
+    if (dx < 0) dx = 0;
+    curX = dx;
+    el.style.transform = "translateX(" + dx + "px)";
   }, { passive: true });
-  document.addEventListener("touchend", function () { tracking = false; }, { passive: true });
+  document.addEventListener("touchend", function () {
+    if (!dragging) return;
+    dragging = false;
+    if (curX > W * COMMIT) {
+      if (el) { el.style.transition = "transform .18s ease"; el.style.transform = "translateX(" + W + "px)"; }
+      setTimeout(goBack, 180);
+    } else snapBack();
+    curX = 0;
+  }, { passive: true });
+  document.addEventListener("touchcancel", function () { if (dragging) { dragging = false; snapBack(); } }, { passive: true });
 })();
