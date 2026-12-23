@@ -19,7 +19,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-656";
+const DATA_REVISION = "20260925-657";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",
@@ -12438,4 +12438,31 @@ async function renderRadiology() {
     }
     b.style.display = scrolled ? "block" : "none";
   }, 400);
+})();
+
+// ── 手机端：左边缘右滑返回列表 ──────────────────────────
+(function __edgeSwipeBack() {
+  var sx = 0, sy = 0, tracking = false;
+  function goBack() {
+    var c = document.querySelector("#content");
+    if (c) c.dataset.ordersMobile = "list";
+    document.querySelectorAll(".drugs-items, .drugs-detail").forEach(function (el) { el.style.removeProperty("display"); });
+    var b = document.getElementById("mobileBackBtn");
+    if (b) b.style.display = "none";
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("touchstart", function (e) {
+    if (!e.touches || e.touches.length !== 1) return;
+    var c = document.querySelector("#content");
+    if (!c || c.dataset.ordersMobile !== "detail") return;
+    var t = e.touches[0];
+    if (t.clientX > 40) return;
+    tracking = true; sx = t.clientX; sy = t.clientY;
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!tracking) return;
+    var t = e.touches[0];
+    if (t.clientX - sx > 80 && Math.abs(t.clientY - sy) < 80) { tracking = false; goBack(); }
+  }, { passive: true });
+  document.addEventListener("touchend", function () { tracking = false; }, { passive: true });
 })();
