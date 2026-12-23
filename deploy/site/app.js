@@ -1,11 +1,9 @@
 ﻿const MODULES = [
-  { id: "ai_diagnosis", label: "AI辅助诊疗", icon: "✦", group: "临床工作台" },
   { id: "ai_medical_record", label: "AI智能写病历", icon: "✎", group: "临床工作台", test: true },
   { id: "clinical_orders", label: "临床医嘱", icon: "☷", group: "临床工作台", countKey: "orders" },
   { id: "symptom_differential", label: "症状鉴别", icon: "⌁", group: "临床工作台", countKey: "symptom_differential" },
   { id: "guidelines", label: "临床指南", icon: "▤", group: "临床工作台", countKey: "guidelines" },
   { id: "drugs", label: "用药助手", icon: "✚", group: "临床工作台", countKey: "drugs" },
-  { id: "radiology", label: "医学影像", icon: "◎", group: "临床工作台", countKey: "radiology" },
   { id: "outpatient", label: "门诊病历", icon: "▣", group: "病历与操作", countKey: "outpatient_templates" },
   { id: "inpatient", label: "住院病历", icon: "▥", group: "病历与操作", countKey: "inpatient_templates" },
   { id: "procedures", label: "临床操作", icon: "◈", group: "病历与操作", countKey: "procedures" },
