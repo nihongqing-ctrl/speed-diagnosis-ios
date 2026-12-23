@@ -17,7 +17,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-662";
+const DATA_REVISION = "20260925-669";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",
@@ -10198,7 +10198,7 @@ async function renderLabs() {
   }
   document.querySelector("#content").innerHTML = `${pageHead("检验检查", `${modeLabel.replace(/^\S+\s*/, "")}分类共 ${groups.length} 个板块 · ${categoryCount} 项，顶部可打开开单助手`, headActions, headLeading)}
     <div class="panel labs-layout" data-shell-sig="${shellSig}">
-      <aside class="labs-categories"><div class="panel-head"><div><div class="panel-title">分类</div><div class="panel-caption">${groups.length} 个板块 · ${categoryCount} 项</div></div></div><div class="category-scroll"><button class="category-item ${selectedCategory === "all" ? "active" : ""}" data-lab-category="all"><span>全部</span><small>${categoryCount}</small></button>${groups.map((group) => `<button class="category-item ${selectedCategory === group.name ? "active" : ""}" data-lab-category="${esc(group.name)}"><span>${esc(group.name)}</span><small>${group.items.length}</small></button>`).join("")}</div></aside>
+      <aside class="labs-categories"><div class="panel-head"><div><div class="panel-title">分类</div><div class="panel-caption">${groups.length} 个板块 · ${categoryCount} 项</div></div></div><div class="category-scroll"><select id="lab-category-select" class="field-select" style="width:100%"><option value="all" ${selectedCategory === "all" ? "selected" : ""}>全部（${categoryCount}）</option>${groups.map((group) => `<option value="${esc(group.name)}" ${selectedCategory === group.name ? "selected" : ""}>${esc(group.name)}（${group.items.length}）</option>`).join("")}</select></div></aside>
       <section class="labs-items"><div class="panel-head"><div><div class="panel-title">请选择分类</div><div class="panel-caption">${esc(selectedCategory === "all" ? `全部${modeLabel.replace(/^\S+\s*/, "")}` : selectedCategory)}</div></div>${modeSwitch}</div><div class="list-toolbar"><label class="list-search"><span>⌕</span><input class="field-input" id="labs-search" value="${esc(query)}" placeholder="搜索检验、检查或指标"></label><div class="filter-row"><span class="detail-pill" data-shell-count>${filtered.length} 项</span></div></div><div class="list-scroll">${rowsHtml}</div></section>
       <section class="detail-pane labs-detail">${detailHtml}</section>
     </div>`;
@@ -10209,6 +10209,7 @@ async function renderLabs() {
     state.selected.labs = 0;
     renderModule();
   }));
+        document.querySelector("#lab-category-select")?.addEventListener("change", (event) => { state.labCategory = event.currentTarget.value; state.selected.labs = 0; renderModule(); });
   document.querySelectorAll("[data-lab-mode]").forEach((button) => button.addEventListener("click", () => {
     const next = button.dataset.labMode;
     if (next === state.labMode) return;
@@ -10704,6 +10705,7 @@ function renderToolLibrary() {
       const selected = items[index];
       const pane = document.querySelector("#content .tool-detail");
       if (pane) pane.innerHTML = selected ? renderToolDetail(selected, state.currentTool === "skin" ? index : null) : '<div class="detail-placeholder">选择工具条目查看详情</div>';
+        if (window.innerWidth < 860) { const cc = document.querySelector("#content"); if (cc) cc.dataset.ordersMobile = "detail"; window.scrollTo(0, 0); }
     }));
   };
   const shellSig = `tool|${state.currentTool}`;
@@ -12389,7 +12391,7 @@ async function renderRadiology() {
       const c = document.querySelector("#content");
       if (c) c.dataset.ordersMobile = "list"; document.querySelectorAll(".drugs-items, .drugs-detail").forEach(function(el){ el.style.removeProperty("display"); });
       btn.style.display = "none";
-      window.scrollTo(0, 0);
+      window.scrollTo(0, window.__listScrollY || 0);
     });
     return btn;
   }
@@ -12437,10 +12439,10 @@ async function renderRadiology() {
     b.style.display = scrolled ? "block" : "none";
   }, 400);
 })();
-// ── 手机端：左边缘右滑返回（跟手拖动 + 背后露出列表）───
+// ── 手机端：左边缘右滑（详情→返回列表；列表→打开菜单）───
 (function __edgeSwipeBack() {
   var startX = 0, startY = 0, dragging = false, curX = 0, W = 0;
-  var pane = null, EDGE = 18, COMMIT = 0.35;
+  var pane = null, EDGE = 18, COMMIT = 0.35, navSwipe = false;
   function contentEl() { return document.querySelector("#content"); }
   function detailMode() { var c = contentEl(); return c && c.dataset.ordersMobile === "detail"; }
   function finishBack() {
@@ -12449,7 +12451,7 @@ async function renderRadiology() {
     var b = document.getElementById("mobileBackBtn");
     if (b) b.style.display = "none";
     if (pane) { pane.style.cssText = ""; pane = null; }
-    window.scrollTo(0, 0);
+    window.scrollTo(0, window.__listScrollY || 0);
   }
   function cancelDrag() {
     if (!pane) return;
@@ -12465,7 +12467,7 @@ async function renderRadiology() {
   }
   function setupDrag() {
     var c = contentEl();
-    pane = document.querySelector("#content .detail-pane");
+    pane = document.querySelector("#content .detail-pane, #content .tool-detail");
     if (!c || !pane) return false;
     var holder = pane.parentElement;
     if (holder && (!holder.style.position || holder.style.position === "static")) holder.style.position = "relative";
@@ -12483,14 +12485,29 @@ async function renderRadiology() {
   }
   document.addEventListener("touchstart", function (e) {
     if (!e.touches || e.touches.length !== 1) return;
-    if (!detailMode()) return;
     var t = e.touches[0];
     if (t.clientX > EDGE) return;
-    if (!setupDrag()) return;
-    dragging = true; startX = t.clientX; startY = t.clientY; curX = 0;
-    W = window.innerWidth || 375;
+    if (detailMode()) {
+      if (!setupDrag()) return;
+      dragging = true; startX = t.clientX; startY = t.clientY; curX = 0;
+      W = window.innerWidth || 375;
+    } else {
+      var ae = document.getElementById("app");
+      if (ae && ae.classList.contains("nav-open")) return;
+      navSwipe = true; startX = t.clientX; startY = t.clientY;
+    }
   }, { passive: true });
   document.addEventListener("touchmove", function (e) {
+    if (navSwipe) {
+      var t0 = e.touches[0];
+      var ndx = t0.clientX - startX, ndy = t0.clientY - startY;
+      if (ndx > 70 && Math.abs(ndy) < 50) {
+        navSwipe = false;
+        var ae = document.getElementById("app");
+        if (ae) ae.classList.add("nav-open");
+      }
+      return;
+    }
     if (!dragging || !pane) return;
     var t = e.touches[0];
     var dx = t.clientX - startX, dy = t.clientY - startY;
@@ -12500,6 +12517,7 @@ async function renderRadiology() {
     pane.style.transform = "translateX(" + dx + "px)";
   }, { passive: true });
   document.addEventListener("touchend", function () {
+    if (navSwipe) { navSwipe = false; return; }
     if (!dragging) return;
     dragging = false;
     if (!pane) return;
@@ -12511,5 +12529,60 @@ async function renderRadiology() {
     } else cancelDrag();
     curX = 0;
   }, { passive: true });
-  document.addEventListener("touchcancel", function () { if (dragging) { dragging = false; cancelDrag(); } }, { passive: true });
+  document.addEventListener("touchcancel", function () { navSwipe = false; if (dragging) { dragging = false; cancelDrag(); } }, { passive: true });
+})();
+// ── 手机端：点击菜单外区域收起侧边菜单 ────────────────────
+(function __closeNavOnOutsideClick() {
+  document.addEventListener("click", function (e) {
+    var a = document.getElementById("app");
+    if (!a || !a.classList.contains("nav-open")) return;
+    var t = e.target;
+    if (t && t.closest && t.closest(".sidebar")) return;
+    if (t && t.closest && t.closest("[data-action='toggle-nav']")) return;
+    a.classList.remove("nav-open");
+  }, true);
+})();
+
+// ── 手机端：记住列表滚动位置（右滑返回时恢复）──────────────
+(function __rememberListScroll() {
+  window.__listScrollY = 0;
+  window.addEventListener("scroll", function () {
+    var c = document.querySelector("#content");
+    if (!c) return;
+    if (c.dataset.ordersMobile === "detail") return;
+    window.__listScrollY = window.scrollY || 0;
+  }, { passive: true });
+})();
+
+// ── 手机端：双指内捏 → 恢复页面缩放 ──────────────────────
+(function __pinchResetZoom() {
+  var startDist = 0, busy = false;
+  function dist(t) {
+    var a = t[0], b = t[1];
+    return Math.sqrt(Math.pow(a.clientX - b.clientX, 2) + Math.pow(a.clientY - b.clientY, 2));
+  }
+  function resetZoom() {
+    var mv = document.querySelector('meta[name="viewport"]');
+    var base = "width=device-width, initial-scale=1";
+    if (mv) {
+      mv.setAttribute("content", base + ", maximum-scale=1");
+      setTimeout(function () { mv.setAttribute("content", base); }, 150);
+    }
+    try { window.scrollTo(window.scrollX || 0, window.scrollY || 0); } catch (e) {}
+  }
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length === 2) startDist = dist(e.touches);
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (busy || !e.touches || e.touches.length !== 2 || !startDist) return;
+    var d = dist(e.touches);
+    if (d < startDist * 0.78) {
+      busy = true;
+      resetZoom();
+      setTimeout(function () { busy = false; }, 500);
+    }
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (!e.touches || e.touches.length < 2) startDist = 0;
+  }, { passive: true });
 })();
