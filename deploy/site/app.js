@@ -19,7 +19,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-661";
+const DATA_REVISION = "20260925-662";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",
@@ -12439,54 +12439,79 @@ async function renderRadiology() {
     b.style.display = scrolled ? "block" : "none";
   }, 400);
 })();
-// ── 手机端：左边缘右滑返回（跟手拖动）───────────────────
+// ── 手机端：左边缘右滑返回（跟手拖动 + 背后露出列表）───
 (function __edgeSwipeBack() {
-  var startX = 0, startY = 0, dragging = false, curX = 0, W = 0, el = null;
-  var EDGE = 18, COMMIT = 0.35;
+  var startX = 0, startY = 0, dragging = false, curX = 0, W = 0;
+  var pane = null, EDGE = 18, COMMIT = 0.35;
   function contentEl() { return document.querySelector("#content"); }
   function detailMode() { var c = contentEl(); return c && c.dataset.ordersMobile === "detail"; }
-  function snapBack() {
-    if (!el) return;
-    el.style.transition = "transform .2s ease";
-    el.style.transform = "";
-    var cur = el;
-    setTimeout(function () { cur.style.transition = ""; }, 240);
-  }
-  function goBack() {
+  function finishBack() {
     var c = contentEl();
     if (c) c.dataset.ordersMobile = "list";
-    document.querySelectorAll(".drugs-items, .drugs-detail").forEach(function (x) { x.style.removeProperty("display"); });
     var b = document.getElementById("mobileBackBtn");
     if (b) b.style.display = "none";
+    if (pane) { pane.style.cssText = ""; pane = null; }
     window.scrollTo(0, 0);
-    if (el) { el.style.transition = ""; el.style.transform = ""; }
+  }
+  function cancelDrag() {
+    if (!pane) return;
+    var p = pane;
+    pane = null;
+    p.style.transition = "transform .2s ease";
+    p.style.transform = "";
+    setTimeout(function () {
+      p.style.cssText = "";
+      var c = contentEl();
+      if (c) c.dataset.ordersMobile = "detail";
+    }, 220);
+  }
+  function setupDrag() {
+    var c = contentEl();
+    pane = document.querySelector("#content .detail-pane");
+    if (!c || !pane) return false;
+    var holder = pane.parentElement;
+    if (holder && (!holder.style.position || holder.style.position === "static")) holder.style.position = "relative";
+    document.querySelectorAll("#content .drugs-items, #content .labs-items").forEach(function (x) { x.style.removeProperty("display"); });
+    c.dataset.ordersMobile = "list";
+    pane.style.setProperty("display", "block", "important");
+    pane.style.position = "absolute";
+    pane.style.top = "0";
+    pane.style.left = "0";
+    pane.style.width = "100%";
+    pane.style.zIndex = "20";
+    pane.style.background = "#fff";
+    pane.style.transition = "";
+    return true;
   }
   document.addEventListener("touchstart", function (e) {
     if (!e.touches || e.touches.length !== 1) return;
     if (!detailMode()) return;
     var t = e.touches[0];
     if (t.clientX > EDGE) return;
+    if (!setupDrag()) return;
     dragging = true; startX = t.clientX; startY = t.clientY; curX = 0;
-    el = contentEl(); W = window.innerWidth || 375;
-    if (el) el.style.transition = "";
+    W = window.innerWidth || 375;
   }, { passive: true });
   document.addEventListener("touchmove", function (e) {
-    if (!dragging || !el) return;
+    if (!dragging || !pane) return;
     var t = e.touches[0];
     var dx = t.clientX - startX, dy = t.clientY - startY;
-    if (Math.abs(dy) > 60 && Math.abs(dy) > dx) { dragging = false; snapBack(); return; }
+    if (Math.abs(dy) > 60 && Math.abs(dy) > dx) { dragging = false; cancelDrag(); return; }
     if (dx < 0) dx = 0;
     curX = dx;
-    el.style.transform = "translateX(" + dx + "px)";
+    pane.style.transform = "translateX(" + dx + "px)";
   }, { passive: true });
   document.addEventListener("touchend", function () {
     if (!dragging) return;
     dragging = false;
+    if (!pane) return;
     if (curX > W * COMMIT) {
-      if (el) { el.style.transition = "transform .18s ease"; el.style.transform = "translateX(" + W + "px)"; }
-      setTimeout(goBack, 180);
-    } else snapBack();
+      var p = pane;
+      p.style.transition = "transform .18s ease";
+      p.style.transform = "translateX(" + W + "px)";
+      setTimeout(function () { finishBack(); }, 190);
+    } else cancelDrag();
     curX = 0;
   }, { passive: true });
-  document.addEventListener("touchcancel", function () { if (dragging) { dragging = false; snapBack(); } }, { passive: true });
+  document.addEventListener("touchcancel", function () { if (dragging) { dragging = false; cancelDrag(); } }, { passive: true });
 })();
