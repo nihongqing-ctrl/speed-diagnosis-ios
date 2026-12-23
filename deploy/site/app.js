@@ -19,7 +19,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-659";
+const DATA_REVISION = "20260925-660";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",
@@ -12444,7 +12444,6 @@ async function renderRadiology() {
 (function __edgeSwipeBack() {
   var sx = 0, sy = 0, tracking = false;
   function goBack() {
-    if (window.__navBack && window.__navBack()) return;
     var c = document.querySelector("#content");
     if (c) c.dataset.ordersMobile = "list";
     document.querySelectorAll(".drugs-items, .drugs-detail").forEach(function (el) { el.style.removeProperty("display"); });
@@ -12466,37 +12465,4 @@ async function renderRadiology() {
     if (t.clientX - sx > 130 && Math.abs(t.clientY - sy) < 40 && (t.clientX - sx) > Math.abs(t.clientY - sy) * 3) { tracking = false; goBack(); }
   }, { passive: true });
   document.addEventListener("touchend", function () { tracking = false; }, { passive: true });
-})();
-
-// ── 手机端：页面栈（右滑返回上一页用）──────────────────
-(function __navHistory() {
-  var stack = [];
-  var lastModule = null, lastDetail = false;
-  setInterval(function () {
-    var c = document.querySelector("#content");
-    if (!c) return;
-    var m = c.dataset.module || "";
-    var d = c.dataset.ordersMobile === "detail";
-    if (m !== lastModule || d !== lastDetail) {
-      if (lastModule !== null) stack.push({ m: lastModule, d: lastDetail });
-      if (stack.length > 50) stack.shift();
-      lastModule = m; lastDetail = d;
-    }
-  }, 300);
-  window.__navBack = function () {
-    var s = stack.pop();
-    var c = document.querySelector("#content");
-    if (!s) {
-      if (c && c.dataset.ordersMobile === "detail") { c.dataset.ordersMobile = "list"; return true; }
-      return false;
-    }
-    if (state.currentModule !== s.m) { state.currentModule = s.m; renderModule(); }
-    setTimeout(function () {
-      var c2 = document.querySelector("#content");
-      if (c2) c2.dataset.ordersMobile = s.d ? "detail" : "list";
-      lastModule = s.m; lastDetail = s.d;
-    }, 50);
-    window.scrollTo(0, 0);
-    return true;
-  };
 })();
