@@ -19,7 +19,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-651";
+const DATA_REVISION = "20260925-656";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",
@@ -9386,9 +9386,6 @@ async function renderOrders(renderToken = state.renderToken) {
   if (renderToken !== state.renderToken || state.currentModule !== "clinical_orders") return;
   const { records, groups, list, filterOptions } = prepareOrderData(source);
   const __t2 = performance.now();
-  const __msg = "医嘱加载 " + Math.round(__t1 - __t0) + "ms · 分组 " + Math.round(__t2 - __t1) + "ms · 共 " + records.length + " 条";
-  if (window.console) console.info("[orders]", __msg);
-  try { showToast(__msg); } catch (e) {}
   const query = queryFor("orders");
   // 科室筛选已移除：始终按全部科室展示，仅保留「疾病分类」下拉
   const department = "all";
@@ -10093,11 +10090,12 @@ async function renderDrugs() {
   }
   document.querySelector("#content").innerHTML = `${pageHead("用药助手", `药品速查 · 全部药物 + ${DRUG_V330_SECTIONS.length} 个板块 · 共 ${displayTotal} 个展示项，适应证、剂量、禁忌、相互作用一站查看`, '<button class="outline-btn" data-action="copy-detail">复制当前</button>')}
     <div class="panel drugs-layout" data-shell-sig="${shellSig}" data-drug-layout="${layoutSig}">
-      <aside class="labs-categories drugs-groups"><div class="panel-head"><div><div class="panel-title">药品分类</div><div class="panel-caption">全部药物 + ${DRUG_V330_SECTIONS.length} 个板块 · ${displayTotal} 项</div></div></div><div class="category-scroll"><button class="category-item ${groupName === "all" ? "active" : ""}" data-drug-group="all"><span>全部药物</span><small>${displayTotal}</small></button>${DRUG_V330_SECTIONS.map((section) => { const count = (v.bySection.get(section) || []).length; return `<button class="category-item ${groupName === section ? "active" : ""}" data-drug-group="${esc(section)}"><span>${esc(section)}</span><small>${count}</small></button>`; }).join("")}</div><div class="panel-caption" title="原始记录包含同药不同规格与来源，展示时已归并">原始记录 ${sourceTotal} 条 · 展示 ${displayTotal} 项</div></aside>
+      <aside class="labs-categories drugs-groups"><div class="panel-head"><div><div class="panel-title">药品分类</div><div class="panel-caption">全部药物 + ${DRUG_V330_SECTIONS.length} 个板块 · ${displayTotal} 项</div></div></div><div class="category-scroll"><select id="drug-group-select" class="field-select" style="width:100%"><option value="all" ${groupName === "all" ? "selected" : ""}>全部药物（${displayTotal}）</option>${DRUG_V330_SECTIONS.map((section) => { const count = (v.bySection.get(section) || []).length; return `<option value="${esc(section)}" ${groupName === section ? "selected" : ""}>${esc(section)}（${count}）</option>`; }).join("")}</select></div><div class="panel-caption" title="原始记录包含同药不同规格与来源，展示时已归并">原始记录 ${sourceTotal} 条 · 展示 ${displayTotal} 项</div></aside>
       <section class="labs-items drugs-items"><div class="panel-head"><div><div class="panel-title">药品列表</div><div class="panel-caption">${esc(groupName === "all" ? "全部药物" : groupName)}</div></div></div><div class="list-toolbar"><label class="list-search"><span>⌕</span><input class="field-input" id="drugs-search" value="${esc(query)}" placeholder="搜索药名、分类或适应证"></label>${sysFilterHtml}</div><div class="list-scroll">${rowsHtml}</div></section>
       <section class="detail-pane drugs-detail">${detailHtml}</section>
     </div>`;
   document.querySelector("#drugs-search")?.addEventListener("input", (event) => rerenderSearch("drugs", event));
+document.querySelector("#drug-group-select")?.addEventListener("change", (event) => { state.drugGroup = event.currentTarget.value; state.drugSysCategory = "all"; state.selected.drugs = 0; state.drugsShown = DRUG_PAGE_SIZE; renderModule(); });
   document.querySelector("#drugs-search")?.addEventListener("keydown", (event) => submitLocalSearch("drugs", event));
   document.querySelector("#drug-sys-filter")?.addEventListener("change", (event) => {
     state.drugSysCategory = event.currentTarget.value;
