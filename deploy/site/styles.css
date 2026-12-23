@@ -1747,3 +1747,14 @@ body[data-tone="dark"] #content[data-module="inpatient"] .doc-editor { backgroun
   #content[data-orders-mobile="detail"] .detail-pane { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
   #content[data-orders-mobile="detail"] .order-pane-body { height: auto !important; max-height: none !important; overflow: visible !important; }
 }
+
+/* 手机端：用药助手 列表/详情 切换 */
+@media (max-width: 860px) {
+  #content[data-orders-mobile="detail"] .labs-items,
+  #content[data-orders-mobile="detail"] .drugs-items,
+  #content[data-orders-mobile="detail"] .labs-categories { display: none !important; }
+  #content[data-orders-mobile="list"] .drugs-detail { display: none !important; }
+  #content .labs-layout, #content .drugs-layout { display: block !important; height: auto !important; overflow: visible !important; }
+  #content .labs-items, #content .drugs-items, #content .labs-categories { max-height: none !important; overflow: visible !important; height: auto !important; }
+  #content .drugs-detail { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+}

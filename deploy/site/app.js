@@ -19,7 +19,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-648";
+const DATA_REVISION = "20260925-651";
 const CONTENT_FILES = {
   orders: "content_orders",
   radiology: "content_radiology",
@@ -10069,6 +10069,7 @@ async function renderDrugs() {
       const selected = scope[index];
       const pane = document.querySelector("#content .drugs-detail");
       if (pane) pane.innerHTML = selected ? drugV330DetailWithVariants(selected) : '<div class="detail-placeholder">选择药品查看详情</div>';
+        if (window.innerWidth < 860) { const cc = document.querySelector("#content"); if (cc) cc.dataset.ordersMobile = "detail"; const li = document.querySelector("#content .drugs-items"); const de = document.querySelector("#content .drugs-detail"); if (li) li.style.setProperty("display", "none", "important"); if (de) de.style.setProperty("display", "block", "important"); window.scrollTo(0, 0); }
     }));
   };
   const bindMore = (root = document) => {
@@ -12390,7 +12391,7 @@ async function renderRadiology() {
     btn.style.cssText = "padding:7px 12px;border-radius:8px;border:1px solid #cfdcd9;background:#fff;font-size:13px;display:none;margin-left:auto;";
     btn.addEventListener("click", () => {
       const c = document.querySelector("#content");
-      if (c) c.dataset.ordersMobile = "list";
+      if (c) c.dataset.ordersMobile = "list"; document.querySelectorAll(".drugs-items, .drugs-detail").forEach(function(el){ el.style.removeProperty("display"); });
       btn.style.display = "none";
       window.scrollTo(0, 0);
     });
