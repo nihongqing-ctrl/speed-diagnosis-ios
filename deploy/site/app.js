@@ -1,6 +1,7 @@
 ﻿const MODULES = [
   { id: "ai_medical_record", label: "AI智能写病历", icon: "✎", group: "临床工作台", test: true },
   { id: "clinical_orders", label: "临床医嘱", icon: "☷", group: "临床工作台", countKey: "orders" },
+  { id: "common_orders", label: "常用医嘱", icon: "☰", group: "临床工作台" },
   { id: "symptom_differential", label: "症状鉴别", icon: "⌁", group: "临床工作台", countKey: "symptom_differential" },
   { id: "guidelines", label: "临床指南", icon: "▤", group: "临床工作台", countKey: "guidelines" },
   { id: "drugs", label: "用药助手", icon: "✚", group: "临床工作台", countKey: "drugs" },
@@ -17,9 +18,10 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-669";
+const DATA_REVISION = "20260925-712";
 const CONTENT_FILES = {
   orders: "content_orders",
+  common_orders: "content_common_orders",
   radiology: "content_radiology",
   orders_assistant: "content_clinical_assistant_orders",
   orders_ysc: "content_ysc_orders",
@@ -531,6 +533,7 @@ function renderShell() {
           <div class="theme-picker" role="group" aria-label="主题颜色">
             ${THEME_OPTIONS.map((theme) => `<button class="theme-swatch ${state.theme === theme.id ? "active" : ""}" type="button" data-theme-choice="${theme.id}" style="--swatch:${theme.color}" title="主题：${theme.label}" aria-label="主题：${theme.label}"></button>`).join("")}
           </div>
+          <button class="quiet-btn" data-action="ball-toggle" id="ball-toggle" title="显示/隐藏桌面悬浮球">◐ 悬浮球</button>
           <button class="quiet-btn" data-action="font-smaller">A−</button>
           <button class="quiet-btn" data-action="font-larger">A+</button>
           <button class="icon-btn" data-action="show-about" title="关于速诊引擎">i</button>
@@ -574,6 +577,24 @@ function renderShell() {
   });
   document.querySelector("[data-action='toggle-nav']").addEventListener("click", () => app.classList.toggle("nav-open"));
   document.querySelector("[data-action='show-about']").addEventListener("click", showAbout);
+  const ballBtn = document.querySelector("#ball-toggle");
+  const syncBallBtn = async () => {
+    if (!ballBtn) return;
+    try {
+      const r = await fetch("/api/ball?action=status", { cache: "no-store" });
+      const j = await r.json();
+      ballBtn.classList.toggle("on", Boolean(j && j.on));
+      ballBtn.textContent = j && j.on ? "◐ 悬浮球 开" : "◐ 悬浮球 关";
+    } catch (e) { /* 非桌面版没有该接口 */ }
+  };
+  ballBtn?.addEventListener("click", async () => {
+    const onNow = ballBtn.classList.contains("on");
+    try {
+      await fetch("/api/ball?action=" + (onNow ? "off" : "on"), { cache: "no-store" });
+    } catch (e) { showToast("仅桌面版支持悬浮球开关"); return; }
+    await syncBallBtn();
+  });
+  syncBallBtn();
   document.querySelectorAll("[data-theme-choice]").forEach((button) => button.addEventListener("click", () => {
     applyTheme(button.dataset.themeChoice);
     showToast(`已切换${themeById(button.dataset.themeChoice).label}主题`);
@@ -622,7 +643,7 @@ function navItem(item) {
       ? Number(DATA.meta.drugs_display || 0)
       : item.countKey && DATA.meta ? DATA.meta[item.countKey] : "";
   const badge = item.test ? "测试" : count;
-  return `<button class="nav-item ${state.currentModule === item.id ? "active" : ""}" data-module="${item.id}"><span class="nav-icon">${item.icon}</span><span class="nav-label">${item.label}</span>${badge ? `<span class="nav-badge">${badge}</span>` : ""}</button>`;
+  return `<button class="nav-item ${state.currentModule === item.id ? "active" : ""}" data-module="${item.id}" data-title="${esc(item.label)}"><span class="nav-icon">${item.icon}</span><span class="nav-label">${item.label}</span>${badge ? `<span class="nav-badge">${badge}</span>` : ""}</button>`;
 }
 
 function switchModule(id) {
@@ -656,6 +677,7 @@ function renderModule() {
         ai_medical_record: renderMedicalRecordAI,
         medical_calc: () => loadContent("calculators_v330").then(() => renderCalculators()),
         clinical_orders: () => renderOrders(renderToken),
+    common_orders: renderCommonOrders,
         symptom_differential: () => renderSymptoms(renderToken),
         guidelines: renderGuidelines,
         radiology: renderRadiology,
@@ -3767,12 +3789,21 @@ function renderCalcMenu() {
     renderCalculatorPane();
   }));
   const search = menu.querySelector("#calc-search");
-  search?.addEventListener("input", () => {
+  let calcComposing = false;
+  const applyCalcQuery = () => {
     state.calcQuery = search.value;
     const caret = search.selectionStart;
     renderCalcMenu();
     const next = document.querySelector("#calc-search");
     if (next) { next.focus(); next.setSelectionRange(caret, caret); }
+  };
+  search?.addEventListener("compositionstart", () => { calcComposing = true; });
+  search?.addEventListener("compositionend", () => { calcComposing = false; state.calcQuery = search.value; applyCalcQuery(); });
+  search?.addEventListener("input", (event) => {
+    state.calcQuery = search.value;
+    // 中文输入法组词期间不重绘：输入框被替换会把正在打的字吞掉
+    if (event.isComposing || calcComposing) return;
+    applyCalcQuery();
   });
   search?.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
@@ -3848,7 +3879,28 @@ const CALC_FORMULAS = {
       note: "参考标准：\n  偏瘦：<18.5\n  正常：18.5-23.9\n  超重：24.0-27.9\n  肥胖：≥28.0",
     };
   },
-  calc_bsa(h) {
+  calc_prostate_volume(h) {
+  const l = h.num("l");
+  const w = h.num("w");
+  const hh = h.num("h");
+  if (!(l > 0) || !(w > 0) || !(hh > 0)) return { error: "长径、宽径、厚径都必须>0 cm" };
+  const pv = 0.52 * l * w * hh;
+  const grade = pv < 20 ? "偏小" : pv <= 30 ? "正常范围" : pv <= 40 ? "轻度增大" : "明显增大";
+  return {
+    value: `前列腺体积 PV = ${CALC_NUM(pv, 1)} mL
+体积分级：${grade}`,
+    note: `公式（椭球体）：PV = 0.52 × 长径 × 宽径 × 厚径（cm）
+  0.52 = π/6
+参考：
+  正常成人：15-25 mL（多数学者取 ≤30 mL）
+  30-40 mL：轻度增大
+  >40 mL：明显增大，可考虑外科干预
+补充：PSA 密度 = 血清 PSA（ng/mL）÷ 前列腺体积（mL）
+  PSA 密度 >0.15 提示前列腺癌风险升高
+注：经直肠超声测量最准确，CT/MRI 亦可`,
+  };
+},
+calc_bsa(h) {
     const weight = h.num("weight");
     const height = h.num("height");
     if (!(weight > 0) || !(height > 0)) return { error: "体重和身高必须>0" };
@@ -6056,7 +6108,7 @@ function orderDetail(item, versionLabel = "", displayName = "", sourceName = "")
     if (key === "diagnosis" && dxDuplicated) return "";
     let value = versionLabel || orderVersionSplit(item[key]) ? orderVersionValue(item[key], versionLabel) : item[key];
     const label = key === "diagnosis" && dxRelabel ? "诊断依据" : orderFieldLabel(key);
-    if (key === "medication_ref" && state.orderSource === "ysc" && item.medication_ref_table) {
+    if (key === "medication_ref" && item.medication_ref_table) {
       const table = orderMedTableHtml(item.medication_ref_table, versionLabel);
       if (table) return `<div class="detail-section" data-field="medication_ref"><h3>${esc(label)}</h3><div class="detail-medtable">${table}</div></div>`;
     }
@@ -8448,9 +8500,7 @@ function orderSourceOptionVisible(id, original) {
   const record = orderSourceRawRecord(id, original);
   return Boolean(record) && !orderSourceMatchesDefaultContent(id, original);
 }
-function orderSourceOptionsFor(original) {
-  return ORDER_SOURCES.filter((entry) => orderSourceOptionVisible(entry.id, original));
-}
+function orderSourceOptionsFor(original) { return ORDER_SOURCES.filter((entry) => orderSourceOptionVisible(entry.id, original)); }
 function normalizeOrderSourceForRecord(original) {
   const meta = orderSourceMeta(state.orderSource);
   if (!meta || state.orderSource === "default") return "default";
@@ -8766,6 +8816,56 @@ const SYMPTOM_SOURCES = [
 const SYMPTOM_SOURCE_STORAGE = "speed-diagnosis-symptom-source-v2";
 const SYMPTOM_SHELL_SIG = "symptom-source-shell";
 const symptomSourceData = {}; // id -> { loaded, loading, map }
+// ── 症状鉴别 · 本机编辑 ─────────────────────────────────
+const SYMPTOM_EDIT_STORAGE = "speed-diagnosis-symptom-edits";
+let symptomEdits = readStorage(SYMPTOM_EDIT_STORAGE, {});
+if (!symptomEdits || typeof symptomEdits !== "object" || Array.isArray(symptomEdits)) symptomEdits = {};
+function persistSymptomEdits() {
+  try { localStorage.setItem(SYMPTOM_EDIT_STORAGE, JSON.stringify(symptomEdits)); } catch (e) { /* 本地存储不可用时仅当前会话生效 */ }
+}
+function symptomEditKey(item) { return String(item && item.name || "").trim() + "|" + String(item && item.category || "").trim(); }
+function mergeSymptom(item) {
+  const patch = item ? symptomEdits[symptomEditKey(item)] : null;
+  return patch ? Object.assign({}, item, patch) : item;
+}
+function symptomEditableKeys(item) {
+  const skip = new Set(["markdown", "sections", "references", "func", "pinyin", "id", "sort_order", "title", "tag", "filename", "record_type", "name"]);
+  return Object.keys(item || {}).filter((k) => !skip.has(k) && symptomHasValue(item, k));
+}
+function symptomEditFormHtml(item) {
+  const merged = mergeSymptom(item);
+  const keys = symptomEditableKeys(merged);
+  const rows = keys.map((k) => {
+    const v = merged[k];
+    const text = Array.isArray(v) ? v.join("\n") : String(v == null ? "" : v);
+    return '<label class="edit-field"><span class="edit-label">' + esc(symptomSectionLabel(k, false)) + '</span><textarea class="edit-input" data-symptom-edit-key="' + esc(k) + '" data-array="' + (Array.isArray(v) ? "1" : "0") + '" rows="' + Math.min(12, Math.max(3, text.split("\n").length + 1)) + '">' + esc(text) + '</textarea></label>';
+  }).join("");
+  return '<div class="symptom-pane-body">' + '<h2 class="detail-title">✎ 编辑内容</h2>' +
+    '<div class="detail-meta"><span class="detail-pill">修改只保存在本机</span><span class="detail-pill">每行一条，换行即分行</span></div>' +
+    '<div class="detail-meta"><button class="primary-btn" data-action="symptom-save">保存</button><button class="outline-btn" data-action="symptom-cancel">取消</button></div>' +
+    '<label class="edit-field"><span class="edit-label">症状名称</span><input class="edit-input" data-symptom-edit-name="1" value="' + esc(merged.name || "") + '"></label>' +
+    '<div class="order-edit-form">' + rows + '</div>' + '</div>';
+}
+function saveSymptomEdit() {
+  const item = state.symptomsRecords ? state.symptomsRecords[Number(state.selected.symptom_differential)] : null;
+  const pane = document.querySelector("#content .detail-pane");
+  if (!item || !pane) return;
+  const key = symptomEditKey(item);
+  const patch = {};
+  const nameInput = pane.querySelector("[data-symptom-edit-name]");
+  if (nameInput && nameInput.value.trim() && nameInput.value.trim() !== String(item.name || "")) patch.name = nameInput.value.trim();
+  pane.querySelectorAll("[data-symptom-edit-key]").forEach((field) => {
+    const k = field.dataset.symptomEditKey;
+    const parsed = field.dataset.array === "1" ? field.value.split("\n").map((x) => x.trim()).filter(Boolean) : field.value.replace(/\s+$/, "");
+    if (JSON.stringify(parsed) !== JSON.stringify(item[k])) patch[k] = parsed;
+  });
+  const next = Object.assign({}, symptomEdits[key] || {}, patch);
+  if (Object.keys(next).length) symptomEdits[key] = next; else delete symptomEdits[key];
+  persistSymptomEdits();
+  state.symptomEditing = false;
+  showToast("已保存到本机");
+  renderModule();
+}
 let symptomSourcesReady = null;
 let symptomSourceRefreshScheduled = false;
 
@@ -9218,6 +9318,7 @@ function yscMarkdown(md, badgeHtml = "") {
 
 // ── 症状鉴别 · 右侧内容栏渲染（顶部固定「内容来源」选择框，正文独立滚动）──────
 function symptomPaneHtml(item) {
+  item = mergeSymptom(item);
   normalizeSymptomSourceForRecord(item);
   const meta = activeSymptomSourceMeta();
   const srcId = meta ? meta.id : "default";
@@ -9238,7 +9339,7 @@ function symptomPaneHtml(item) {
 function renderSymptomPane(pane, item) {
   normalizeSymptomSourceForRecord(item);
   if (!pane || !item) return;
-  pane.innerHTML = symptomPaneHtml(item);
+  pane.innerHTML = state.symptomEditing && state.symptomSource === "default" ? symptomEditFormHtml(item) : symptomPaneHtml(item);
   const body = pane.querySelector(".symptom-pane-body");
   if (body) body.scrollTop = 0;
   bindSymptomSourceSelect(pane);
@@ -9529,7 +9630,7 @@ async function renderSymptoms(renderToken = state.renderToken) {
     const originalIndex = indexOfItem.get(item);
     return `<button class="list-row ${originalIndex === selectedIndex ? "active" : ""}" data-symptom-index="${originalIndex}"><div class="row-title"><span>${esc(item.name || `症状 ${originalIndex + 1}`)}</span></div><div class="row-meta">${esc(symptomCategoryOf(item.category))}</div></button>`;
   }).join("") + page.moreHtml : '<div class="empty-list">没有匹配症状</div>';
-  const detailHtml = selectedItem ? symptomPaneHtml(selectedItem) : '<div class="detail-placeholder">选择左侧症状查看详情</div>';
+  const detailHtml = selectedItem ? (state.symptomEditing && state.symptomSource === "default" ? symptomEditFormHtml(selectedItem) : symptomPaneHtml(selectedItem)) : '<div class="detail-placeholder">选择左侧症状查看详情</div>';
   const bindRows = (root = document) => {
     root.querySelectorAll("[data-symptom-index]").forEach((button) => button.addEventListener("click", () => {
       const index = Number(button.dataset.symptomIndex);
@@ -9550,7 +9651,7 @@ async function renderSymptoms(renderToken = state.renderToken) {
     scheduleSymptomSecondaryWork();
     return;
   }
-  document.querySelector("#content").innerHTML = `${pageHead("症状鉴别", "按症状检索常见病因、鉴别要点、红旗征象和检查建议，完整保留桌面版内容", '<button class="outline-btn" data-action="copy-detail">复制当前</button>')}<div class="panel data-layout" data-shell-sig="${shellSig}"><div class="data-list"><div class="list-toolbar"><label class="list-search"><span>⌕</span><input class="field-input" id="symptom_differential-search" value="${esc(query)}" placeholder="搜索症状、病因或鉴别要点"></label>${nav}<div class="filter-row"><span class="detail-pill" data-shell-count>${filtered.length} 条结果</span><span class="detail-pill">共 ${items.length} 条</span></div></div><div class="list-scroll">${rows}</div></div><div class="detail-pane">${detailHtml}</div></div>`;
+  document.querySelector("#content").innerHTML = `${pageHead("症状鉴别", "按症状检索常见病因、鉴别要点、红旗征象和检查建议，完整保留桌面版内容", '<button class="outline-btn" data-action="copy-detail">复制当前</button>' + (state.symptomSource === "default" ? '<button class="outline-btn" data-action="symptom-edit">✎ 编辑</button>' : ''))}<div class="panel data-layout" data-shell-sig="${shellSig}"><div class="data-list"><div class="list-toolbar"><label class="list-search"><span>⌕</span><input class="field-input" id="symptom_differential-search" value="${esc(query)}" placeholder="搜索症状、病因或鉴别要点"></label>${nav}<div class="filter-row"><span class="detail-pill" data-shell-count>${filtered.length} 条结果</span><span class="detail-pill">共 ${items.length} 条</span></div></div><div class="list-scroll">${rows}</div></div><div class="detail-pane">${detailHtml}</div></div>`;
   document.querySelector("#symptom_differential-search")?.addEventListener("input", (event) => rerenderSearch("symptom_differential", event));
   document.querySelector("#symptom_differential-search")?.addEventListener("keydown", (event) => submitLocalSearch("symptom_differential", event));
   document.querySelector("#symptoms-category")?.addEventListener("change", (event) => {
@@ -9564,6 +9665,9 @@ async function renderSymptoms(renderToken = state.renderToken) {
     const current = state.symptomsRecords?.[Number(state.selected.symptom_differential)];
     if (current) copyText(detailPlainText(activeSymptomView(current)), "当前症状内容已复制");
   });
+  document.querySelector("[data-action='symptom-edit']")?.addEventListener("click", () => { state.symptomEditing = !state.symptomEditing; renderModule(); });
+  document.querySelector("[data-action='symptom-save']")?.addEventListener("click", saveSymptomEdit);
+  document.querySelector("[data-action='symptom-cancel']")?.addEventListener("click", () => { state.symptomEditing = false; renderModule(); });
   bindSymptomSourceSelect();
   ensureActiveSymptomSource();
   restoreSearchFocus("symptom_differential");
@@ -10682,6 +10786,55 @@ function bindToolTabs() {
   }));
 }
 
+
+// ── 速查工具 · 本机编辑 ─────────────────────────────────
+const TOOL_EDIT_STORAGE = "speed-diagnosis-tool-edits";
+let toolEdits = readStorage(TOOL_EDIT_STORAGE, {});
+if (!toolEdits || typeof toolEdits !== "object" || Array.isArray(toolEdits)) toolEdits = {};
+function persistToolEdits() {
+  try { localStorage.setItem(TOOL_EDIT_STORAGE, JSON.stringify(toolEdits)); } catch (e) { /* 本地存储不可用时仅当前会话生效 */ }
+}
+function toolEditKey(item) { return String(state.currentTool || "") + "|" + String(item && item.name || "").trim(); }
+function mergeTool(item) {
+  const patch = item ? toolEdits[toolEditKey(item)] : null;
+  return patch ? Object.assign({}, item, patch) : item;
+}
+function toolEditFormHtml(item) {
+  const merged = mergeTool(item);
+  const labels = { meridian: "经络", locate: "定位", ind: "主治", op: "操作方法", taste: "性味", effect: "功效", cat: "分类", compose: "组成", vaccine: "疫苗", age: "接种年龄", note: "备注", location: "定位", indications: "主治", method: "操作方法", nature: "性味归经", efficacy: "功效", dosage: "用量", value: "数值", clinical: "临床意义", meaning: "含义" };
+  if (state.currentTool === "critical") labels.value = "危急值范围";
+  const keys = Object.keys(merged).filter((k) => k !== "name" && merged[k] !== undefined && merged[k] !== null && merged[k] !== "");
+  const rows = keys.map((k) => {
+    const text = Array.isArray(merged[k]) ? merged[k].join("\n") : String(merged[k]);
+    return '<label class="edit-field"><span class="edit-label">' + esc(labels[k] || k) + '</span><textarea class="edit-input" data-tool-edit-key="' + esc(k) + '" rows="' + Math.min(12, Math.max(3, text.split("\n").length + 1)) + '">' + esc(text) + '</textarea></label>';
+  }).join("");
+  return '<h2 class="detail-title">✎ 编辑内容</h2>' +
+    '<div class="detail-meta"><span class="detail-pill">修改只保存在本机</span><span class="detail-pill">每行一条，换行即分行</span></div>' +
+    '<div class="detail-meta"><button class="primary-btn" data-action="tool-save">保存</button><button class="outline-btn" data-action="tool-cancel">取消</button></div>' +
+    '<label class="edit-field"><span class="edit-label">名称</span><input class="edit-input" data-tool-edit-name="1" value="' + esc(merged.name || "") + '"></label>' +
+    '<div class="order-edit-form">' + rows + '</div>';
+}
+function saveToolEdit() {
+  const items = toolData()[state.currentTool] || [];
+  const item = items[Number(state.selected.tool)];
+  const pane = document.querySelector("#content .tool-detail");
+  if (!item || !pane) return;
+  const key = toolEditKey(item);
+  const patch = {};
+  const nameInput = pane.querySelector("[data-tool-edit-name]");
+  if (nameInput && nameInput.value.trim() && nameInput.value.trim() !== String(item.name || "")) patch.name = nameInput.value.trim();
+  pane.querySelectorAll("[data-tool-edit-key]").forEach((field) => {
+    const k = field.dataset.toolEditKey;
+    const val = field.value.replace(/\s+$/, "");
+    if (val !== String(item[k] == null ? "" : item[k])) patch[k] = val;
+  });
+  const next = Object.assign({}, toolEdits[key] || {}, patch);
+  if (Object.keys(next).length) toolEdits[key] = next; else delete toolEdits[key];
+  persistToolEdits();
+  state.toolEditing = false;
+  showToast("已保存到本机");
+  renderModule();
+}
 function renderToolLibrary() {
   if (state.currentTool === "risk_stratification") return renderRiskStratification();
   if (!TOOL_TABS.some(([id]) => id === state.currentTool)) state.currentTool = "points";
@@ -10700,6 +10853,7 @@ function renderToolLibrary() {
   const bindToolRows = (root = document) => {
     root.querySelectorAll("[data-tool-index]").forEach((button) => button.addEventListener("click", () => {
       const index = Number(button.dataset.toolIndex);
+      state.toolEditing = false;
       state.selected.tool = index;
       document.querySelectorAll("[data-tool-index]").forEach((item) => item.classList.toggle("active", item === button));
       const selected = items[index];
@@ -10718,19 +10872,22 @@ function renderToolLibrary() {
     bindToolRows(shell);
     return;
   }
-  document.querySelector("#content").innerHTML = `${pageHead("速查工具", "穴位、中药、方剂、疫苗、皮疾速查", "")}
+  document.querySelector("#content").innerHTML = `${pageHead("速查工具", "穴位、中药、方剂、疫苗、皮疾速查", '<button class="outline-btn" data-action="tool-edit">✎ 编辑</button>')}
     ${toolTabsMarkup()}
     <div class="panel tool-layout" data-shell-sig="${shellSig}"><div class="tool-list"><div class="list-toolbar"><label class="list-search"><span>⌕</span><input class="field-input" id="tool-search" value="${esc(query)}" placeholder="搜索工具条目"></label><div class="filter-row"><span class="detail-pill" data-shell-count>${filtered.length} 条结果</span></div></div><div class="tool-items">${rowsHtml}</div></div><div class="tool-detail">${detailHtml}</div></div>`;
   bindToolTabs();
   document.querySelector("#tool-search")?.addEventListener("input", (event) => rerenderSearch("tool", event));
   document.querySelector("#tool-search")?.addEventListener("keydown", (event) => submitLocalSearch("tool", event));
   bindToolRows();
+  document.querySelector("[data-action='tool-edit']")?.addEventListener("click", () => { state.toolEditing = !state.toolEditing; renderModule(); });
   document.querySelector("[data-action='copy-detail']")?.addEventListener("click", () => { const current = items[state.selected.tool] || item; if (current) copyText(detailPlainText(current), "当前内容已复制"); });
   toolTableMarkup(state.currentTool, items);
   restoreSearchFocus("tool");
 }
 
 function renderToolDetail(item, imageIndex = null) {
+  item = mergeTool(item);
+  if (state.toolEditing) return toolEditFormHtml(item);
   const fields = Object.entries(item).filter(([key, value]) => value && !["name", "category"].includes(key));
   const image = Number.isInteger(imageIndex) ? `<img class="skin-preview" loading="lazy" src="assets/skin_images/${String(imageIndex + 1).padStart(2, "0")}.jpg" alt="${esc(item.name)} 临床图像">` : "";
   const labels = { meridian: "经络", locate: "定位", ind: "主治", op: "操作方法", taste: "性味", effect: "功效", cat: "分类", compose: "组成", vaccine: "疫苗", age: "接种年龄", note: "备注", location: "定位", indications: "主治", method: "操作方法", nature: "性味归经", efficacy: "功效", dosage: "用量", contraindications: "禁忌", composition: "组成", usage: "用法", notes: "备注", clinical: "临床表现", exam: "检查", treatment_oral: "口服治疗", treatment_topical: "外用治疗", nursing: "护理", lesion: "皮损", symptom: "症状", diagnosis: "诊断", treatment: "治疗", cause: "病因", population: "人群", image: "图像资源", image_credit: "图像署名", image_source: "图像来源", abbr: "缩写", full: "英文全称", cn: "中文名称", code: "编码", en: "英文名称", value: "参考值", meaning: "临床意义", action: "处置建议", level: "分级", reason: "依据/原因", cross: "交叉过敏", handle: "处理要点", prepare: "皮试液配制", observe: "观察与判定", comb: "配伍组合", identify: "识别要点", steps: "处置步骤", notice: "注意事项", dep: "药效特点", spectrum: "抗菌谱", right: "处方权限", cat: "分类", risk: "主要风险", point: "防范要点", substrate: "相关底物", gene: "相关基因", drug: "相关药物", device: "设备", config: "配置方式", adult_dose: "成人剂量", ped_dose: "儿童剂量", adult_rate: "成人泵速", ped_rate: "儿童泵速", incompatibility: "配伍注意" };
@@ -12110,6 +12267,18 @@ function applyDeepLink() {
     state.currentTool = toolId;
     state.currentModule = "tool_library";
   }
+  // 悬浮球传过来的关键词：直接落到对应板块的搜索框里
+  const q = params.get("q");
+  if (q) {
+    const queryKeyOf = {
+      clinical_orders: "orders", symptom_differential: "symptom_differential", guidelines: "guidelines",
+      procedures: "procedures", drugs: "drugs", outpatient: "outpatient", inpatient: "inpatient",
+      medical_docs: "docs", emergency: "emergency", labs: "labs", public_health: "public_health",
+      tool_library: "tool",
+    };
+    const key = queryKeyOf[state.currentModule];
+    if (key) state.query[key] = q;
+  }
 }
 
 startApp();
@@ -12586,3 +12755,202 @@ async function renderRadiology() {
     if (!e.touches || e.touches.length < 2) startDist = 0;
   }, { passive: true });
 })();
+// ── 症状鉴别：保存/取消 用事件委托（避免重渲染后按钮失效）──
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest("[data-action='symptom-save']")) { saveSymptomEdit(); return; }
+  if (t.closest("[data-action='symptom-cancel']")) { state.symptomEditing = false; renderModule(); }
+});
+
+// ── 速查工具：保存/取消 用事件委托 ───────────────────────
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest("[data-action='tool-save']")) { saveToolEdit(); return; }
+  if (t.closest("[data-action='tool-cancel']")) { state.toolEditing = false; renderModule(); }
+});
+
+// ── 悬浮球 → 主窗口导航（启动器通过 evaluate_js 调用）────────────
+window.__navTo = function (moduleId, query) {
+  const queryKeyOf = {
+    clinical_orders: "orders", symptom_differential: "symptom_differential", guidelines: "guidelines",
+    procedures: "procedures", drugs: "drugs", outpatient: "outpatient", inpatient: "inpatient",
+    medical_docs: "docs", emergency: "emergency", labs: "labs", public_health: "public_health",
+    tool_library: "tool",
+  };
+  try {
+    if (moduleId && MODULES.some((m) => m.id === moduleId)) {
+      const key = queryKeyOf[moduleId];
+      if (key && query) state.query[key] = query;
+      switchModule(moduleId);
+      if (query) {
+        setTimeout(() => {
+          const input = document.querySelector("#content input[id$='-search']");
+          if (input && !input.value) { input.value = query; input.dispatchEvent(new Event("input", { bubbles: true })); }
+        }, 260);
+      }
+    }
+  } catch (e) { /* 忽略 */ }
+};
+
+// ── 常用医嘱 · 泉州一院常用药医嘱汇总（16 单稿合并版）─────────────
+function commonOrderRowsHtml(rows) {
+  if (!rows || !rows.length) return "";
+  return rows.map((r) => {
+    if (!r) return "";
+    // 结构化显示：主行 = 药名 + 剂量；次行 = 频次/途径/备注
+    const name = r.name || r.raw || "";
+    const dose = r.dose || "";
+    const freq = r.freq || "";
+    const route = r.route || "";
+    const note = r.note || "";
+    const extra = (r.extra || []).join(" · ");
+    const tags = [];
+    if (r.solvent) tags.push(`<span class="co-tag co-solvent">溶媒：${esc(r.solvent)}</span>`);
+    if (freq) tags.push(`<span class="co-tag co-freq">${esc(freq)}</span>`);
+    if (route) tags.push(`<span class="co-tag co-route">${esc(route)}</span>`);
+    if (note) tags.push(`<span class="co-tag co-note">${esc(note)}</span>`);
+    if (extra) tags.push(`<span class="co-tag co-extra">${esc(extra)}</span>`);
+    const sx = [name, dose, freq, route, note, extra, r.solvent || ""].join(" ").toLowerCase();
+    return `<div class="co-row" data-sx="${esc(sx)}"><div class="co-name">${esc(name)}${dose ? `<span class="co-dose">${esc(dose)}</span>` : ""}</div>${tags.length ? `<div class="co-meta">${tags.join("")}</div>` : ""}</div>`;
+  }).join("");
+}
+
+function commonOrderDetailHtml(data) {
+  const overview = data.overview || [];
+  const parts = data.parts || [];
+  const totalRows = parts.reduce((sum, p) => sum + (p.groups || []).reduce((n, g) => n + (g.rows ? g.rows.length : 0), 0), 0);
+
+  const introHtml = (data.intro || []).map((t) => `<div class="co-intro">${esc(t)}</div>`).join("");
+
+  const overviewHtml = "";
+
+  const tocHtml = `<div class="co-block"><h3 class="co-block-title">目录 · 16 个部分</h3>
+    <div class="co-toc">${parts.map((p, pi) => `<button class="co-toc-item" data-co-part="${pi}">${esc(p.title)}</button>`).join("")}</div></div>`;
+
+  const partsHtml = parts.map((p, pi) => `
+    <div class="co-part" data-co-part-block="${pi}" id="co-part-${pi}" data-sx="${esc(String(p.title || "").toLowerCase())}">
+      <h2 class="co-part-title"><span class="co-part-no">${pi + 1}</span>${esc(p.title)}</h2>
+      ${(p.groups || []).map((g) => `
+        <div class="co-group" data-sx="${esc(String(g.title || "").toLowerCase())}">
+          <div class="co-group-title">${esc(g.title)}${g.stars ? `<span class="co-stars">${"★".repeat(Math.min(5, g.stars))}</span>` : ""}</div>
+          ${(g.prefix || []).length ? `<div class="co-prefix">${g.prefix.map((x) => esc(x)).join(" · ")}</div>` : ""}
+          <div class="co-rows">${commonOrderRowsHtml(g.rows)}</div>
+        </div>`).join("")}
+    </div>`).join("");
+
+  return `<div class="co-wrap">
+    <div class="co-head">
+      <h2 class="co-title">${esc(data.title || "常用医嘱")}</h2>
+      <div class="co-sub">共 ${parts.length} 个部分 · ${parts.reduce((n, p) => n + (p.groups || []).length, 0)} 个类目 · ${totalRows} 条医嘱</div>
+      ${introHtml}
+    </div>
+    ${tocHtml}
+    ${overviewHtml}
+    ${partsHtml}
+  </div>`;
+}
+
+function renderCommonOrders() {
+  const content = document.querySelector("#content");
+  const data = DATA["content_common_orders"];
+  if (!data) {
+    content.innerHTML = `<div class="loading"><div><div class="spinner"></div>正在载入常用医嘱</div></div>`;
+    loadContent("common_orders").then(() => {
+      if (state.currentModule === "common_orders") renderModule();
+    });
+    return;
+  }
+  content.innerHTML = `${pageHead("常用医嘱", "泉州一院常用药医嘱汇总（16 单稿合并版）· 按部分 / 类目查阅，支持搜索", '<button class="outline-btn" data-action="copy-detail">复制当前</button>')}
+  <div class="panel co-panel">
+    <div class="co-searchbar"><span class="co-search-icon">⌕</span><input id="co-keyword" class="co-search-input" placeholder="搜索药名、类目或备注（如 头孢、乌拉地尔、静推）" autocomplete="off"><span class="co-search-count" id="co-keyword-count"></span></div>
+    <div class="co-scroll" id="co-scroll">${commonOrderDetailHtml(data)}</div>
+  </div>`;
+
+  // 目录点击 → 滚动到对应部分
+  content.querySelectorAll("[data-co-part]").forEach((button) => button.addEventListener("click", () => {
+    const target = document.getElementById("co-part-" + button.dataset.coPart);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+
+  // 搜索
+  const searchInput = document.querySelector("#co-keyword");
+  const countEl = document.querySelector("#co-keyword-count");
+  const applyFilter = () => {
+    const q = String(searchInput.value || "").trim().toLowerCase();
+    const compact = q.replace(/\s+/g, "");
+    const rows = content.querySelectorAll(".co-row");
+    const groups = content.querySelectorAll(".co-group");
+    const parts = content.querySelectorAll(".co-part");
+    if (!q) {
+      content.querySelectorAll(".co-hide").forEach((el) => el.classList.remove("co-hide"));
+      if (countEl) countEl.textContent = "";
+      return;
+    }
+    let hits = 0;
+    // 先按行匹配
+    rows.forEach((row) => {
+      const sx = row.getAttribute("data-sx") || "";
+      const hit = sx.includes(q) || (compact && sx.replace(/\s+/g, "").includes(compact));
+      row.classList.toggle("co-hide", !hit);
+      if (hit) hits += 1;
+    });
+    // 组：类目名命中 → 组内全显示
+    groups.forEach((group) => {
+      const gsx = group.getAttribute("data-sx") || "";
+      const groupHit = gsx.includes(q) || (compact && gsx.replace(/\s+/g, "").includes(compact));
+      const anyRow = Array.from(group.querySelectorAll(".co-row")).some((r) => !r.classList.contains("co-hide"));
+      const visible = groupHit || anyRow;
+      group.classList.toggle("co-hide", !visible);
+      if (groupHit) {
+        group.querySelectorAll(".co-row").forEach((r) => r.classList.remove("co-hide"));
+        hits += group.querySelectorAll(".co-row").length;
+      }
+    });
+    // 部分：标题命中或组可见
+    parts.forEach((part) => {
+      const psx = part.getAttribute("data-sx") || "";
+      const partHit = psx.includes(q) || (compact && psx.replace(/\s+/g, "").includes(compact));
+      const anyGroup = Array.from(part.querySelectorAll(".co-group")).some((g) => !g.classList.contains("co-hide"));
+      const visible = partHit || anyGroup;
+      part.classList.toggle("co-hide", !visible);
+      if (partHit && !anyGroup) {
+        part.querySelectorAll(".co-group").forEach((g) => g.classList.remove("co-hide"));
+        part.querySelectorAll(".co-row").forEach((r) => r.classList.remove("co-hide"));
+        hits += part.querySelectorAll(".co-row").length;
+      }
+    });
+    if (countEl) countEl.textContent = hits ? ("找到 " + hits + " 条") : "没有匹配内容";
+  };
+  searchInput?.addEventListener("input", applyFilter);
+  searchInput?.addEventListener("keydown", (event) => { if (event.key === "Escape") { searchInput.value = ""; applyFilter(); } });
+}
+
+// ── 低分辨率自适应缩放：窗口变小时整体等比缩小，内容能装下 ──
+function applyAutoZoom() {
+  const el = document.getElementById("app");
+  if (!el) return;
+  const w = window.innerWidth || 1440;
+  let z = 1;
+  if (w < 900) z = 0.78;
+  else if (w < 1050) z = 0.82;
+  else if (w < 1200) z = 0.88;
+  else if (w < 1340) z = 0.93;
+  if (z === 1) {
+    el.style.zoom = "";
+    el.style.height = "";
+    el.style.width = "";
+    document.documentElement.style.removeProperty("--app-vh");
+    return;
+  }
+  el.style.zoom = String(z);
+  // zoom 会把尺寸一起缩小：用窗口像素值除以 z，换算回正好铺满
+  el.style.width = (window.innerWidth / z) + "px";
+  el.style.height = (window.innerHeight / z) + "px";
+  // 内部 .app-shell / .workspace 写的是 100vh，zoom 后会变小 → 用 --vh 变量让它等于缩放后的窗口高
+  document.documentElement.style.setProperty("--app-vh", (window.innerHeight / z) + "px");
+}
+window.addEventListener("resize", applyAutoZoom);
+window.addEventListener("DOMContentLoaded", applyAutoZoom);
+applyAutoZoom();
