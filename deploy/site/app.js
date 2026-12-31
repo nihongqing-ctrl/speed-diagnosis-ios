@@ -18,7 +18,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-713";
+const DATA_REVISION = "20260925-714";
 const CONTENT_FILES = {
   orders: "content_orders",
   common_orders: "content_common_orders",
@@ -12832,12 +12832,17 @@ function commonOrderDetailHtml(data) {
   const partsHtml = parts.map((p, pi) => `
     <div class="co-part" data-co-part-block="${pi}" id="co-part-${pi}" data-sx="${esc(String(p.title || "").toLowerCase())}">
       <h2 class="co-part-title"><span class="co-part-no">${pi + 1}</span>${esc(p.title)}</h2>
-      ${(p.groups || []).map((g) => `
+      ${(p.groups || []).map((g, gi, arr) => {
+        const prevSec = gi > 0 ? (arr[gi - 1].section || "") : "";
+        const sec = g.section || "";
+        const showSec = sec && sec !== prevSec;
+        return `${showSec ? `<div class="co-section">${esc(sec)}</div>` : ""}
         <div class="co-group" data-sx="${esc(String(g.title || "").toLowerCase())}">
           <div class="co-group-title">${esc(g.title)}${g.stars ? `<span class="co-stars">${"★".repeat(Math.min(5, g.stars))}</span>` : ""}</div>
           ${(g.prefix || []).length ? `<div class="co-prefix">${g.prefix.map((x) => esc(x)).join(" · ")}</div>` : ""}
           <div class="co-rows">${commonOrderRowsHtml(g.rows)}</div>
-        </div>`).join("")}
+        </div>`;
+      }).join("")}
     </div>`).join("");
 
   return `<div class="co-wrap">
