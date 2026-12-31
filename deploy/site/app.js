@@ -18,7 +18,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-714";
+const DATA_REVISION = "20260925-715";
 const CONTENT_FILES = {
   orders: "content_orders",
   common_orders: "content_common_orders",
@@ -12812,8 +12812,11 @@ function commonOrderRowsHtml(rows) {
     if (route) tags.push(`<span class="co-tag co-route">${esc(route)}</span>`);
     if (note) tags.push(`<span class="co-tag co-note">${esc(note)}</span>`);
     if (extra) tags.push(`<span class="co-tag co-extra">${esc(extra)}</span>`);
-    const sx = [name, dose, freq, route, note, extra, r.solvent || ""].join(" ").toLowerCase();
-    return `<div class="co-row" data-sx="${esc(sx)}"><div class="co-name">${esc(name)}${dose ? `<span class="co-dose">${esc(dose)}</span>` : ""}</div>${tags.length ? `<div class="co-meta">${tags.join("")}</div>` : ""}</div>`;
+    const kids = Array.isArray(r.children) ? r.children : [];
+    const kidSx = kids.map((c) => [c.name, c.dose, c.freq, c.route, c.note, (c.extra || []).join(" ")].join(" ")).join(" ");
+    const sx = [name, dose, freq, route, note, extra, r.solvent || "", kidSx].join(" ").toLowerCase();
+    const kidHtml = kids.length ? `<div class="co-children">${commonOrderRowsHtml(kids)}</div>` : "";
+    return `<div class="co-row${kids.length ? " co-parent" : ""}" data-sx="${esc(sx)}"><div class="co-name">${esc(name)}${dose ? `<span class="co-dose">${esc(dose)}</span>` : ""}</div>${tags.length ? `<div class="co-meta">${tags.join("")}</div>` : ""}${kidHtml}</div>`;
   }).join("");
 }
 
@@ -12900,6 +12903,13 @@ function renderCommonOrders() {
       const hit = sx.includes(q) || (compact && sx.replace(/\s+/g, "").includes(compact));
       row.classList.toggle("co-hide", !hit);
       if (hit) hits += 1;
+    });
+    // 父行：有可见子行时父行保留
+    rows.forEach((row) => {
+      if (!row.classList.contains("co-parent")) return;
+      const anyKid = Array.from(row.querySelectorAll(".co-row")).some((k) => !k.classList.contains("co-hide"));
+      if (anyKid) row.classList.remove("co-hide");
+      else if (!row.getAttribute("data-sx").includes(q)) row.classList.add("co-hide");
     });
     // 组：类目名命中 → 组内全显示
     groups.forEach((group) => {

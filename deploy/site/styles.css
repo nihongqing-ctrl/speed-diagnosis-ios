@@ -1846,3 +1846,10 @@ body[data-tone="dark"] #content[data-module="inpatient"] .doc-editor { backgroun
 
 /* 常用医嘱 · 系统分组标题（新结构：部分 → 系统 → 类目） */
 .co-section { margin: 18px 0 6px; padding: 6px 10px; background: #eef8f9; border-left: 4px solid #7fcfd6; border-radius: 4px; font-size: 13.5px; font-weight: 700; color: #14555d; }
+
+/* 常用医嘱 · 子医嘱（溶媒下的药）缩进 */
+.co-parent > .co-name { font-weight: 600; }
+.co-children { margin: 4px 0 6px 14px; padding-left: 12px; border-left: 2px solid #cfe6e8; }
+.co-children .co-row { padding-left: 6px; background: transparent; }
+.co-children .co-name::before { content: "└ "; color: #9cc9ce; }
+.co-children .co-name { font-weight: 400; }
