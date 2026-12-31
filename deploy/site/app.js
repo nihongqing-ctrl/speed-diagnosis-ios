@@ -18,7 +18,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-718";
+const DATA_REVISION = "20260925-719";
 const CONTENT_FILES = {
   orders: "content_orders",
   common_orders: "content_common_orders",
