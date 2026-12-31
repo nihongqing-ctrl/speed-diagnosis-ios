@@ -18,7 +18,7 @@
 ];
 
 const DATA = {};
-const DATA_REVISION = "20260925-712";
+const DATA_REVISION = "20260925-713";
 const CONTENT_FILES = {
   orders: "content_orders",
   common_orders: "content_common_orders",
@@ -12932,11 +12932,15 @@ function applyAutoZoom() {
   const el = document.getElementById("app");
   if (!el) return;
   const w = window.innerWidth || 1440;
+  // 手机端（≤860）不缩放，按原尺寸显示
+  const isMobile = w <= 860 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
   let z = 1;
-  if (w < 900) z = 0.78;
-  else if (w < 1050) z = 0.82;
-  else if (w < 1200) z = 0.88;
-  else if (w < 1340) z = 0.93;
+  if (!isMobile) {
+    if (w < 900) z = 0.78;
+    else if (w < 1050) z = 0.82;
+    else if (w < 1200) z = 0.88;
+    else if (w < 1340) z = 0.93;
+  }
   if (z === 1) {
     el.style.zoom = "";
     el.style.height = "";
